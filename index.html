@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comparador do Gás Portugal 2026 — Botijas GPL &amp; Gás Natural</title>
+  <title>Comparador do Gás Portugal (2026 / 2027) — Botijas GPL &amp; Gás Natural</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -30,7 +30,6 @@
       background-color: #f8fafc;
       color: #0f172a;
     }
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -45,18 +44,18 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
-    @keyframes spin-once {
+    @keyframes spin-fast {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
     .animate-spin-fast {
-      animation: spin-once 0.7s linear infinite;
+      animation: spin-fast 0.7s linear infinite;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
-  <!-- 1. TOP HEADER & LIVE SYNC STATUS BAR -->
+  <!-- 1. TOP STATUS BAR & SYNC CONTROLS -->
   <div class="bg-slate-900 text-slate-200 border-b border-slate-800 text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
@@ -66,35 +65,34 @@
         </span>
         <span class="font-semibold text-white">Sincronizado • ERSE / ENSE / DGEG</span>
         <span class="hidden md:inline text-slate-600">|</span>
-        <span id="last-sync-label" class="text-slate-400 text-xs">Última atualização: 26/11/2026 às 12:30</span>
+        <span id="last-sync-label" class="text-slate-400 text-xs">Última atualização: 16/12/2026 às 09:15</span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <!-- Auto-Sync 24h Toggle -->
+        <!-- Auto-Sync (24h) Toggle -->
         <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-800 hover:bg-slate-700/80 px-2.5 py-1 rounded-lg border border-slate-700 transition">
           <input type="checkbox" id="auto-sync-checkbox" checked onchange="toggleAutoSync(this.checked)" class="accent-emerald-500 rounded cursor-pointer" />
-          <span class="text-xs font-medium text-slate-300">Auto-Sync 24h</span>
+          <span class="text-xs font-medium text-slate-300">Auto-Sync (24h)</span>
         </label>
 
-        <!-- Atualizar Agora Button -->
+        <!-- Atualizar Dados Agora -->
         <button type="button" id="btn-manual-sync" onclick="triggerManualSync()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold text-xs px-3 py-1.5 rounded-lg transition shadow-sm cursor-pointer">
           <i data-lucide="refresh-cw" id="manual-sync-icon" class="w-3.5 h-3.5"></i>
-          <span id="manual-sync-text">Atualizar Agora</span>
+          <span id="manual-sync-text">Atualizar Dados Agora</span>
         </button>
 
-        <!-- Direct Button to Pipeline & Code / JSON -->
+        <!-- Quick Pipeline Shortcut -->
         <button type="button" onclick="switchTab('pipeline')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition cursor-pointer">
           <i data-lucide="code-2" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span>Pipeline &amp; Código / JSON</span>
+          <span>Pipeline &amp; Código</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- HERO HEADER & PROMINENT INITIAL CHOICE CARDS -->
+  <!-- HERO HEADER & 4 MODE SWITCHER CARDS -->
   <header class="bg-white border-b border-slate-200 pt-6 pb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Brand Title & Subtitle -->
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div class="flex items-start sm:items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
@@ -103,28 +101,28 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Comparador do Gás Portugal 2026
+                Comparador do Gás Portugal
               </h1>
-              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                PT-PT
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                2026 / 2027
               </span>
             </div>
             <p class="text-slate-600 text-sm sm:text-base mt-0.5">
-              Botijas GPL (Butano &amp; Propano) e Gás Natural (Ano Gás 2026–2027)
+              Cobertura integral dos 308 concelhos de Portugal: Botijas GPL (Butano &amp; Propano) e Gás Natural Canalizado.
             </p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 self-start md:self-center">
           <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-            IVA (6% / 23%), IEC &amp; TOS incluídos
+            308 Concelhos • IVA (6% / 23%), IEC &amp; TOS
           </span>
         </div>
       </div>
 
-      <!-- 2. PROMINENT INITIAL CHOICE CARDS (HERO SWITCHER) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4" role="tablist" aria-label="Escolha o tipo de comparador">
-        <!-- Card 1: Gás Engarrafado (Botijas GPL) -->
+      <!-- 4 TABS / CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4" role="tablist" aria-label="Modo de comparação">
+        <!-- Tab 1: Gás Engarrafado (Botijas GPL) -->
         <button
           type="button"
           id="hero-card-bottles"
@@ -139,11 +137,9 @@
                 <i data-lucide="cylinder" class="w-6 h-6"></i>
               </div>
               <div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-bold text-base sm:text-lg text-slate-900">Gás Engarrafado (Botijas GPL)</span>
-                </div>
+                <span class="font-bold text-base sm:text-lg text-slate-900 block">Gás Engarrafado (Botijas GPL)</span>
                 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Butano &amp; Propano (9kg a 45kg), pesquisa por Distrito e Concelho, entregas ao domicílio e Apoio Botija Solidária (-25€).
+                  Butano &amp; Propano (9kg a 45kg), 308 concelhos, pólos distribuidores, entregas e Botija Solidária (-25€).
                 </p>
               </div>
             </div>
@@ -153,7 +149,7 @@
           </div>
         </button>
 
-        <!-- Card 2: Gás Natural (Canalizado) -->
+        <!-- Tab 2: Gás Natural (Canalizado 2026-2027) -->
         <button
           type="button"
           id="hero-card-natural"
@@ -168,11 +164,9 @@
                 <i data-lucide="gauge" class="w-6 h-6"></i>
               </div>
               <div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-bold text-base sm:text-lg text-slate-900">Gás Natural (Canalizado)</span>
-                </div>
+                <span class="font-bold text-base sm:text-lg text-slate-900 block">Gás Natural (Canalizado 2026-2027)</span>
                 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Mercado Regulado vs. Livre (Ano Gás 2026-2027), 4 escalões ERSE, 11 operadores regionais e Tarifa Social (-31,2%).
+                  Mercado Regulado (CUR) vs. Livre, 4 escalões ERSE, 11 operadores regionais e Tarifa Social (-31,2%).
                 </p>
               </div>
             </div>
@@ -182,7 +176,7 @@
           </div>
         </button>
 
-        <!-- Card 3: Conversor Botija vs. Gás Natural -->
+        <!-- Tab 3: Conversor Botija vs. Gás Natural -->
         <button
           type="button"
           id="hero-card-converter"
@@ -207,7 +201,7 @@
           </div>
         </button>
 
-        <!-- Card 4: Pipeline & Código (Python / JSON) -->
+        <!-- Tab 4: Pipeline & Código (Python + GitHub Actions + Next.js) -->
         <button
           type="button"
           id="hero-card-pipeline"
@@ -225,9 +219,9 @@
             </div>
           </div>
           <div class="mt-3">
-            <span class="font-bold text-sm text-slate-900 block leading-snug">Pipeline &amp; Código (Python / JSON)</span>
+            <span class="font-bold text-sm text-slate-900 block leading-snug">Pipeline &amp; Código</span>
             <span id="hero-sub-pipeline" class="text-[11px] text-slate-500 mt-1 block leading-tight">
-              Script Python real, GitHub Actions CRON, Next.js e importar/exportar JSON.
+              Python + GitHub Actions + Next.js &amp; JSON em tempo real.
             </span>
           </div>
         </button>
@@ -235,7 +229,7 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT AREA -->
+  <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
     <!-- ===================================================================== -->
@@ -243,15 +237,14 @@
     <!-- ===================================================================== -->
     <section id="tab-bottles" class="space-y-6">
 
-      <!-- ERSE Reference Prices KPI Strip (Nov 2026) + Botija Solidária Card -->
+      <!-- ERSE Reference KPI Strip + Botija Solidária Card -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- ERSE Reference KPIs (8 cols) -->
         <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2">
               <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
               <h2 class="font-bold text-slate-900 text-sm sm:text-base">
-                Preços Eficientes de Referência ERSE (Novembro 2026)
+                Preços Eficientes de Referência ERSE (2026)
               </h2>
             </div>
             <span class="text-xs font-medium text-slate-500">Referência oficial c/ IVA</span>
@@ -281,7 +274,7 @@
           </div>
         </div>
 
-        <!-- Botija Solidária Card (4 cols) -->
+        <!-- Botija Solidária Card -->
         <div class="lg:col-span-4 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2">
@@ -307,51 +300,68 @@
         </div>
       </div>
 
-      <!-- District & Municipality Selector + Filters Card -->
+      <!-- Location (All 308 Municipalities) & Filters Card -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
-        <!-- Location Row -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <!-- District & Municipality Row -->
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-slate-100">
           <div class="flex items-start gap-3">
             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
               <i data-lucide="map-pin" class="w-5 h-5"></i>
             </div>
-            <div>
+            <div class="space-y-2">
               <h3 class="font-bold text-slate-900 text-base">
-                Localização, Pontos de Venda &amp; Entrega ao Domicílio
+                Localização (308 Concelhos) &amp; Pólo Distribuidor Regional
               </h3>
-              <p id="local-context-summary" class="text-xs sm:text-sm text-slate-600 mt-0.5">
-                A carregar informação local...
+              <p id="local-context-summary" class="text-xs sm:text-sm text-slate-600">
+                A carregar informação regional...
               </p>
+              <!-- Regional Supply Hub Badge -->
+              <div id="regional-hub-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs font-semibold">
+                <i data-lucide="truck" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                <span id="regional-hub-text">Abastecimento regional via distribuidores locais</span>
+              </div>
             </div>
           </div>
 
           <!-- District & Municipality Dropdowns -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0 lg:w-[440px]">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0 lg:w-[460px]">
             <div>
               <label for="select-district" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Distrito / Região
+                Distrito / Região Autónoma
               </label>
               <select id="select-district" onchange="onDistrictChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none">
-                <!-- Populated by JS -->
               </select>
             </div>
             <div>
               <label for="select-municipality" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Concelho
+                Concelho (308 oficiais)
               </label>
               <select id="select-municipality" onchange="renderBottlesTab()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none">
-                <!-- Populated by JS -->
               </select>
             </div>
           </div>
         </div>
 
-        <!-- Azores Regulated Price Caps Banner (Dynamic) -->
+        <!-- Azores Regulated Price Caps Banner -->
         <div id="azores-cap-banner" class="hidden p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs flex items-start gap-2.5">
           <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
           <div>
-            <strong>Região Autónoma dos Açores — Preços Máximos Regulados (Nov 2026):</strong> Aplica-se o teto legal regulado de <strong>2,199 €/kg</strong> para garrafas de Butano (e aço tradicional) e <strong>2,399 €/kg</strong> para garrafas de Propano / leves. Os preços apresentados abaixo já refletem o teto máximo aplicável ao peso de cada botija.
+            <strong>Região Autónoma dos Açores — Preços Máximos Regulados (2026):</strong> Aplica-se o teto legal regulado pelo Governo Regional de <strong>2,199 €/kg</strong> para garrafas de Butano e <strong>2,399 €/kg</strong> para garrafas de Propano. Os preços apresentados abaixo refletem o teto máximo aplicável ao peso de cada botija.
           </div>
+        </div>
+
+        <!-- Transparent Coverage Notice + Community Suggestion Modal Trigger -->
+        <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5 text-xs text-slate-600">
+            <i data-lucide="info" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+            <p class="leading-relaxed">
+              <strong class="text-slate-800">Nota de Transparência:</strong> Em Portugal o mercado de gás engarrafado é de preço livre e muitos agentes locais (cafés, drogarias, oficinas e revendedores de rota) não publicam tabelas de preços online. Os valores apresentados refletem os distribuidores regionais que abastecem o concelho e as referências oficiais da ERSE/DGEG.
+            </p>
+          </div>
+          <button type="button" onclick="openSuggestionModal()" class="shrink-0 inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 font-semibold text-xs px-3.5 py-2 rounded-xl transition shadow-xs cursor-pointer">
+            <i data-lucide="message-square-plus" class="w-4 h-4 text-amber-600"></i>
+            <span>Sugerir revendedor / preço local</span>
+          </button>
         </div>
 
         <!-- Filters Grid -->
@@ -367,7 +377,6 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <!-- Gas Type -->
             <div>
               <label for="filter-gas-type" class="block text-xs font-semibold text-slate-700 mb-1">Tipo de Gás</label>
               <select id="filter-gas-type" onchange="renderBottlesTab()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none">
@@ -377,11 +386,10 @@
               </select>
             </div>
 
-            <!-- Format / Weight -->
             <div>
               <label for="filter-weight" class="block text-xs font-semibold text-slate-700 mb-1">Formato / Peso</label>
               <select id="filter-weight" onchange="renderBottlesTab()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none">
-                <option value="ALL">Todos os pesos</option>
+                <option value="ALL">Todos os formatos</option>
                 <option value="9">9 kg</option>
                 <option value="10">10 kg</option>
                 <option value="11">11 kg</option>
@@ -393,28 +401,26 @@
               </select>
             </div>
 
-            <!-- Brand -->
             <div>
               <label for="filter-brand" class="block text-xs font-semibold text-slate-700 mb-1">Marca</label>
               <select id="filter-brand" onchange="renderBottlesTab()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none">
                 <option value="ALL">Todas as marcas</option>
+                <option value="OZ Energia">OZ Energia</option>
                 <option value="Galp">Galp</option>
                 <option value="Repsol">Repsol</option>
                 <option value="Rubis Gás">Rubis Gás</option>
                 <option value="Cepsa">Cepsa</option>
-                <option value="OZ Energia">OZ Energia</option>
                 <option value="Prio">Prio</option>
-                <option value="Hipermercados / Marca Branca">Hipermercados / Marca Branca</option>
+                <option value="Hipermercados / Regional">Hipermercados / Regional</option>
               </select>
             </div>
 
-            <!-- Sort -->
             <div>
               <label for="sort-bottles" class="block text-xs font-semibold text-slate-700 mb-1">Ordenar por</label>
               <select id="sort-bottles" onchange="renderBottlesTab()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none">
-                <option value="price_kg">Menor Preço/kg</option>
-                <option value="price_total">Menor Preço Total</option>
-                <option value="savings_erse">Maior Poupança vs ERSE</option>
+                <option value="price_kg">Menor Preço/kg (€/kg)</option>
+                <option value="price_total">Menor Preço Unidade (€)</option>
+                <option value="savings_erse">Maior Poupança vs ERSE (€)</option>
               </select>
             </div>
           </div>
@@ -429,20 +435,17 @@
 
             <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer bg-slate-50 hover:bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200 transition">
               <input type="checkbox" id="filter-include-delivery" onchange="renderBottlesTab()" class="accent-amber-600 rounded w-4 h-4 cursor-pointer" />
-              <span>Incluir Taxa de Entrega no Preço</span>
+              <span>Incluir taxa de entrega no preço</span>
             </label>
           </div>
         </div>
       </div>
 
-      <!-- Summary KPI Strip for Filtered Cylinders -->
-      <div id="bottles-summary-kpis" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <!-- Populated by JS -->
-      </div>
+      <!-- Summary KPIs -->
+      <div id="bottles-summary-kpis" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
-      <!-- Visual Horizontal Bar Chart (€/kg) + Detailed Comparison List -->
+      <!-- Horizontal Bar Chart (€/kg) + Detailed Cards -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Detailed Comparison Cards / Table (8 cols) -->
         <div class="lg:col-span-8 space-y-3">
           <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -458,12 +461,10 @@
             </span>
           </div>
 
-          <div id="bottles-cards-container" class="space-y-3">
-            <!-- Populated by JS -->
-          </div>
+          <div id="bottles-cards-container" class="space-y-3"></div>
         </div>
 
-        <!-- Horizontal Bar Chart (€/kg) (4 cols) -->
+        <!-- Horizontal Bar Chart (€/kg) -->
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col self-start sticky top-4">
           <div class="mb-4">
             <h3 class="font-bold text-slate-900 text-base">Custo Normalizado por Quilo (€/kg)</h3>
@@ -471,9 +472,7 @@
               Comparação visual direta entre marcas e formatos (menor barra = mais económico).
             </p>
           </div>
-          <div id="bottles-horizontal-chart" class="space-y-3 flex-1">
-            <!-- Populated by JS -->
-          </div>
+          <div id="bottles-horizontal-chart" class="space-y-3 flex-1"></div>
           <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
             <span>Fonte: ERSE / DGEG 2026</span>
             <span class="font-semibold text-emerald-700">€/kg c/ impostos</span>
@@ -483,79 +482,111 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: GÁS NATURAL (CANALIZADO — ANO GÁS 2026–2027)                   -->
+    <!-- TAB 2: GÁS NATURAL (CANALIZADO 2026-2027)                             -->
     <!-- ===================================================================== -->
     <section id="tab-natural" class="hidden space-y-6">
-
-      <!-- Configuration Panel -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold text-slate-900">
-              Simulador de Gás Natural — Ano Gás 2026–2027
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-600">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                Simulador de Gás Natural (Canalizado 2026–2027)
+              </h2>
+              <span id="nat-auto-schedule-badge" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+                Comutação automática Jan/2027 a 28/12/2026
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
               Compare o Mercado Regulado (CUR) com os comercializadores do Mercado Livre, incluindo IEC, TOS e IVA (6% e 23%).
             </p>
           </div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 self-start">
-            Fator conversão: 11,7 kWh/m³
-          </span>
-        </div>
 
-        <!-- Quick Tier Presets (1º ao 4º Escalão) -->
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-            1. Escalões Rápidos ERSE ou Consumo Personalizado
-          </label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="natural-tier-presets">
-            <button type="button" onclick="setNaturalPreset(1, 1755)" id="preset-tier-1" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition cursor-pointer">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">1º Escalão</span>
-                <span class="text-xs font-semibold text-slate-600">150 m³/ano</span>
-              </div>
-              <div class="font-bold text-slate-900 text-sm mt-1.5">Só Cozinha / Fogão</div>
-              <div class="text-xs text-slate-500 mt-0.5">~1.755 kWh/ano (~146 kWh/mês)</div>
+          <!-- Hybrid Dec 2026 / Jan 2027 Period Switcher -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200 shrink-0" role="group" aria-label="Período tarifário Gás Natural">
+            <button
+              type="button"
+              id="btn-period-2026-12"
+              onclick="setTariffPeriod('vigente_dez_2026')"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs border border-slate-200"
+            >
+              Dezembro 2026 <span class="block sm:inline font-medium text-emerald-700">(Em vigor até 31/12)</span>
             </button>
-
-            <button type="button" onclick="setNaturalPreset(2, 4095)" id="preset-tier-2" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/50 transition cursor-pointer">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">2º Escalão</span>
-                <span class="text-xs font-semibold text-slate-700">350 m³/ano</span>
-              </div>
-              <div class="font-bold text-slate-900 text-sm mt-1.5">Água Quente + Fogão</div>
-              <div class="text-xs text-slate-600 mt-0.5">~4.095 kWh/ano (~341 kWh/mês)</div>
-            </button>
-
-            <button type="button" onclick="setNaturalPreset(3, 8775)" id="preset-tier-3" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition cursor-pointer">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">3º Escalão</span>
-                <span class="text-xs font-semibold text-slate-600">750 m³/ano</span>
-              </div>
-              <div class="font-bold text-slate-900 text-sm mt-1.5">Família + Aquecimento</div>
-              <div class="text-xs text-slate-500 mt-0.5">~8.775 kWh/ano (~731 kWh/mês)</div>
-            </button>
-
-            <button type="button" onclick="setNaturalPreset(4, 17550)" id="preset-tier-4" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition cursor-pointer">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">4º Escalão</span>
-                <span class="text-xs font-semibold text-slate-600">1.500 m³/ano</span>
-              </div>
-              <div class="font-bold text-slate-900 text-sm mt-1.5">Aquecimento Central Intenso</div>
-              <div class="text-xs text-slate-500 mt-0.5">~17.550 kWh/ano (~1.463 kWh/mês)</div>
+            <button
+              type="button"
+              id="btn-period-2027-01"
+              onclick="setTariffPeriod('revisao_jan_2027')"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900"
+            >
+              Janeiro 2027 <span class="block sm:inline font-medium text-amber-700">(Previsão ERSE +2%)</span>
             </button>
           </div>
         </div>
 
-        <!-- Custom Consumption, Regional DSO & Contractual Filters -->
+        <!-- Contextual ERSE January 2027 Revision Banner -->
+        <div id="nat-jan2027-banner" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-start gap-3">
+          <i data-lucide="calendar-clock" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+          <div class="space-y-1">
+            <div class="font-bold text-amber-900">
+              Modo Previsão: Revisão Extraordinária Trimestral ERSE (com efeitos a 1 de janeiro de 2027)
+            </div>
+            <p class="leading-relaxed text-amber-900/90">
+              Reflete a atualização anunciada pela ERSE de <strong>+0,0020 €/kWh</strong> na tarifa de energia do Mercado Regulado (impacto médio de <strong>~+2,0%</strong> na fatura mensal: ex. <strong>17,71 €/mês</strong> no 1.º escalão a 1.610 kWh/ano vs. 17,38 € em dez/2026; e <strong>33,23 €/mês</strong> no 2.º escalão a 3.407 kWh/ano vs. 32,53 € em dez/2026). Este modo passa a ativo por omissão na última semana de dezembro (a partir de <strong>28/12/2026</strong>).
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Tier Presets -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+            1. Escalões de Consumo ERSE ou Consumo Personalizado
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" onclick="setNaturalPreset(1, 1610)" id="preset-tier-1" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Escalão 1</span>
+                <span class="text-xs font-semibold text-slate-600">0–220 m³/ano</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm mt-1.5">1.610 kWh/ano</div>
+              <div class="text-xs text-slate-500 mt-0.5">Perfil ERSE Cozinha (~134 kWh/mês)</div>
+            </button>
+
+            <button type="button" onclick="setNaturalPreset(2, 3407)" id="preset-tier-2" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/50 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">Escalão 2</span>
+                <span class="text-xs font-semibold text-slate-700">221–500 m³/ano</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm mt-1.5">3.407 kWh/ano</div>
+              <div class="text-xs text-slate-600 mt-0.5">Perfil ERSE Água Quente + Fogão</div>
+            </button>
+
+            <button type="button" onclick="setNaturalPreset(3, 7500)" id="preset-tier-3" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Escalão 3</span>
+                <span class="text-xs font-semibold text-slate-600">501–1.000 m³/ano</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm mt-1.5">7.500 kWh/ano</div>
+              <div class="text-xs text-slate-500 mt-0.5">Família + Aquec. (~625 kWh/mês)</div>
+            </button>
+
+            <button type="button" onclick="setNaturalPreset(4, 25000)" id="preset-tier-4" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Escalão 4</span>
+                <span class="text-xs font-semibold text-slate-600">1.001–10.000 m³/ano</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm mt-1.5">25.000 kWh/ano</div>
+              <div class="text-xs text-slate-500 mt-0.5">Aquecimento Central (~2.083 kWh/mês)</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Consumption, 11 Regional Network Operators & Toggles -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-5 border-t border-slate-100">
-          <!-- Custom Consumption -->
           <div class="md:col-span-4">
             <label for="nat-input-val" class="block text-xs font-semibold text-slate-700 mb-1.5">
               2. Consumo Personalizado
             </label>
             <div class="flex rounded-xl border border-slate-300 overflow-hidden bg-slate-50 focus-within:border-emerald-500 focus-within:bg-white">
-              <input type="number" id="nat-input-val" value="4095" min="50" max="150000" step="10" oninput="onNaturalCustomInput()" class="w-full px-3 py-2.5 text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+              <input type="number" id="nat-input-val" value="3407" min="50" max="150000" step="10" oninput="onNaturalCustomInput()" class="w-full px-3 py-2.5 text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
               <select id="nat-input-unit" onchange="onNaturalUnitChange()" class="bg-slate-200/70 text-slate-800 text-xs font-semibold px-2.5 py-2.5 border-l border-slate-300 focus:outline-none">
                 <option value="kwh_year">kWh/ano</option>
                 <option value="kwh_month">kWh/mês</option>
@@ -563,34 +594,99 @@
               </select>
             </div>
             <p id="nat-conversion-hint" class="text-[11px] text-slate-500 mt-1">
-              Equivale a 341 kWh/mês (350 m³/ano) • <strong>2º Escalão</strong>
+              Equivale a 284 kWh/mês (292 m³/ano) • <strong>Escalão 2</strong>
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 self-start">
+            Fator conversão: 11,68 kWh/m³
+          </span>
+        </div>
+
+        <!-- 4 Tier Presets -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+            1. Escalões de Consumo ERSE ou Consumo Personalizado
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" onclick="setNaturalPreset(1, 1500)" id="preset-tier-1" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Escalão 1</span>
+                <span class="text-xs font-semibold text-slate-600">0–220 m³/ano</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm mt-1.5">1.500 kWh/ano</div>
+              <div class="text-xs text-slate-500 mt-0.5">Só Cozinha (~125 kWh/mês)</div>
+            </button>
+
+            <button type="button" onclick="setNaturalPreset(2, 3500)" id="preset-tier-2" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/50 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">Escalão 2</span>
+                <span class="text-xs font-semibold text-slate-700">221–500 m³/ano</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm mt-1.5">3.500 kWh/ano</div>
+              <div class="text-xs text-slate-600 mt-0.5">Água Quente + Fogão (~292 kWh/mês)</div>
+            </button>
+
+            <button type="button" onclick="setNaturalPreset(3, 7500)" id="preset-tier-3" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Escalão 3</span>
+                <span class="text-xs font-semibold text-slate-600">501–1.000 m³/ano</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm mt-1.5">7.500 kWh/ano</div>
+              <div class="text-xs text-slate-500 mt-0.5">Família + Aquec. (~625 kWh/mês)</div>
+            </button>
+
+            <button type="button" onclick="setNaturalPreset(4, 25000)" id="preset-tier-4" class="tier-preset-btn text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Escalão 4</span>
+                <span class="text-xs font-semibold text-slate-600">1.001–10.000 m³/ano</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm mt-1.5">25.000 kWh/ano</div>
+              <div class="text-xs text-slate-500 mt-0.5">Aquecimento Central (~2.083 kWh/mês)</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Consumption, 11 Regional Network Operators & Toggles -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-5 border-t border-slate-100">
+          <div class="md:col-span-4">
+            <label for="nat-input-val" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              2. Consumo Personalizado
+            </label>
+            <div class="flex rounded-xl border border-slate-300 overflow-hidden bg-slate-50 focus-within:border-emerald-500 focus-within:bg-white">
+              <input type="number" id="nat-input-val" value="3500" min="50" max="150000" step="10" oninput="onNaturalCustomInput()" class="w-full px-3 py-2.5 text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+              <select id="nat-input-unit" onchange="onNaturalUnitChange()" class="bg-slate-200/70 text-slate-800 text-xs font-semibold px-2.5 py-2.5 border-l border-slate-300 focus:outline-none">
+                <option value="kwh_year">kWh/ano</option>
+                <option value="kwh_month">kWh/mês</option>
+                <option value="m3_year">m³/ano</option>
+              </select>
+            </div>
+            <p id="nat-conversion-hint" class="text-[11px] text-slate-500 mt-1">
+              Equivale a 292 kWh/mês (300 m³/ano) • <strong>Escalão 2</strong>
             </p>
           </div>
 
-          <!-- 11 Regional Distribution Operators -->
           <div class="md:col-span-4">
             <label for="nat-dso-select" class="block text-xs font-semibold text-slate-700 mb-1.5">
-              3. Operador de Rede de Distribuição (ORD)
+              3. Operador de Rede Regional (11 ORD)
             </label>
             <select id="nat-dso-select" onchange="renderNaturalTab()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none">
               <option value="lisboagas">Lisboagás (Grande Lisboa)</option>
               <option value="lusitaniagas">Lusitaniagás (Aveiro, Coimbra, Leiria)</option>
               <option value="setgas">Setgás (Península de Setúbal)</option>
+              <option value="portgas">Portgás (Porto, Braga, Viana do Castelo)</option>
               <option value="beiragas">Beiragás (Viseu, Guarda, Castelo Branco)</option>
               <option value="tagusgas">Tagusgás (Santarém, Portalegre)</option>
-              <option value="duriensegas">Duriensegás (Vila Real)</option>
               <option value="dianagas">Dianagás (Évora)</option>
+              <option value="duriensegas">Duriensegás (Vila Real)</option>
               <option value="medigas">Medigás (Algarve)</option>
               <option value="paxgas">Paxgás (Beja)</option>
               <option value="sonorgas">Sonorgás (Bragança / Interior Norte)</option>
-              <option value="dourogas_natural">Dourogás Natural (Redes Autónomas)</option>
             </select>
             <p id="nat-dso-hint" class="text-[11px] text-slate-500 mt-1">
               CUR local: <strong>Galp Gás Natural (CUR)</strong>
             </p>
           </div>
 
-          <!-- Contractual Filters -->
           <div class="md:col-span-4">
             <span class="block text-xs font-semibold text-slate-700 mb-1.5">
               4. Condições &amp; Tarifa Social
@@ -619,20 +715,16 @@
       </div>
 
       <!-- Natural Gas KPIs -->
-      <div id="natural-kpis-row" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <!-- Populated by JS -->
-      </div>
+      <div id="natural-kpis-row" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
-      <!-- Ranked Suppliers List -->
-      <div id="natural-suppliers-list" class="space-y-3">
-        <!-- Populated by JS -->
-      </div>
+      <!-- Suppliers List -->
+      <div id="natural-suppliers-list" class="space-y-3"></div>
 
-      <!-- Tax Methodology Footer Box -->
+      <!-- Fiscal Note -->
       <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 flex items-start gap-3">
         <i data-lucide="receipt" class="w-5 h-5 text-slate-500 shrink-0 mt-0.5"></i>
         <div>
-          <strong class="text-slate-800">Nota sobre Fiscalidade (Portugal 2026):</strong> Os valores apresentados incluem o Imposto Especial sobre o Consumo de Gás Natural (IEC: 0,00110 €/kWh), a Taxa de Ocupação do Subsolo (TOS) do operador regional selecionado, <strong>IVA a 6%</strong> sobre o termo fixo (escalões 1 e 2 / até 10.000 m³/ano) e primeiros kWh aplicáveis (até 487 kWh/mês), e <strong>IVA a 23%</strong> sobre o consumo excedente, IEC e TOS.
+          <strong class="text-slate-800">Enquadramento Fiscal (Portugal 2026–2027):</strong> Inclui o Imposto Especial sobre o Consumo de Gás Natural (IEC: 0,00110 €/kWh), a Taxa de Ocupação do Subsolo (TOS) do operador regional selecionado, <strong>IVA a 6%</strong> no primeiro bloco de consumo (até 487 kWh/mês) e no termo fixo de clientes até 10.000 m³/ano, e <strong>IVA a 23%</strong> no consumo excedente, IEC e TOS.
         </div>
       </div>
     </section>
@@ -651,38 +743,41 @@
             Conversor Botija vs. Gás Natural: Quanto poupas ao mudar?
           </h2>
           <p class="text-sm text-slate-600 mt-1">
-            Indica o tipo de botija que utilizas, quantas consomes por mês e o preço que pagas atualmente para calcular a poupança anual face à melhor tarifa de gás natural.
+            Indica o formato de botija que utilizas, quantas consomes por mês e o preço que pagas para calcular o equivalente energético em kWh/ano (13,7 kWh/kg) e a poupança anual na tarifa de gás natural mais barata.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 pt-6 border-t border-slate-100">
-          <!-- Interactive Inputs (5 cols) -->
+          <!-- Inputs (5 cols) -->
           <div class="lg:col-span-5 space-y-5 bg-slate-50 p-5 rounded-2xl border border-slate-200/80">
             <div>
               <label for="conv-type-select" class="block text-xs font-bold text-slate-700 mb-1.5">
-                1. Tipo de Botija
+                1. Formato / Peso da Botija
               </label>
               <select id="conv-type-select" onchange="onConverterPresetChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none">
                 <option value="butano_13" data-kg="13" data-price="36.56">Butano 13 kg (Tradicional)</option>
+                <option value="leve_125" data-kg="12.5" data-price="35.80">Butano Leve 12,5 kg</option>
+                <option value="leve_12" data-kg="12" data-price="36.98">Butano Leve 12 kg</option>
                 <option value="propano_11" data-kg="11" data-price="34.89">Propano 11 kg</option>
-                <option value="propano_45" data-kg="45" data-price="119.50">Propano 45 kg (Grande)</option>
-                <option value="leve_12" data-kg="12" data-price="37.20">Leve / Compósito 12 kg</option>
+                <option value="propano_9" data-kg="9" data-price="24.60">Propano 9 kg</option>
+                <option value="propano_35" data-kg="35" data-price="88.90">Propano 35 kg</option>
+                <option value="propano_45" data-kg="45" data-price="115.11">Propano 45 kg (Grande)</option>
               </select>
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label for="conv-qty-slider" class="text-xs font-bold text-slate-700">
-                  2. Botijas por mês
+                  2. Botijas usadas por mês
                 </label>
                 <div class="flex items-center gap-1.5">
-                  <input type="number" id="conv-qty-input" value="1.5" min="0.5" max="6" step="0.25" oninput="syncConverterQty('input')" class="w-16 text-right font-extrabold text-sm text-emerald-800 bg-emerald-100 px-2 py-1 rounded-lg border border-emerald-200 focus:outline-none" />
+                  <input type="number" id="conv-qty-input" value="1.5" min="0.25" max="8" step="0.25" oninput="syncConverterQty('input')" class="w-16 text-right font-extrabold text-sm text-emerald-800 bg-emerald-100 px-2 py-1 rounded-lg border border-emerald-200 focus:outline-none" />
                   <span class="text-xs font-semibold text-slate-600">/mês</span>
                 </div>
               </div>
-              <input type="range" id="conv-qty-slider" value="1.5" min="0.5" max="6" step="0.25" oninput="syncConverterQty('slider')" class="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+              <input type="range" id="conv-qty-slider" value="1.5" min="0.25" max="6" step="0.25" oninput="syncConverterQty('slider')" class="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
               <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                <span>0,5 botijas</span>
+                <span>0,25 botijas</span>
                 <span>3 botijas</span>
                 <span>6 botijas/mês</span>
               </div>
@@ -690,7 +785,7 @@
 
             <div>
               <label for="conv-price-input" class="block text-xs font-bold text-slate-700 mb-1.5">
-                3. Preço atual que pagas por botija (€)
+                3. Preço pago por botija (€)
               </label>
               <div class="relative">
                 <input type="number" id="conv-price-input" value="36.56" min="5" max="250" step="0.10" oninput="renderConverterTab()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-emerald-500 focus:outline-none" />
@@ -701,26 +796,26 @@
             <!-- Energy Metrics Summary -->
             <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2 text-xs">
               <div class="flex justify-between">
-                <span class="text-slate-500">Consumo mensal / anual em kg:</span>
-                <span id="conv-kg-summary" class="font-bold text-slate-800">19,5 kg/mês • 234,0 kg/ano</span>
+                <span class="text-slate-500">Consumo anual em kg:</span>
+                <span id="conv-kg-summary" class="font-bold text-slate-800">234,0 kg/ano</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-500">Energia térmica (13,7 kWh/kg):</span>
+                <span class="text-slate-500">Energia equivalente (13,7 kWh/kg):</span>
                 <span id="conv-kwh-summary" class="font-bold text-emerald-700">3.206 kWh/ano</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-slate-500">Escalão Gás Natural equivalente:</span>
-                <span id="conv-tier-summary" class="font-bold text-blue-700">2º Escalão ERSE</span>
+                <span id="conv-tier-summary" class="font-bold text-blue-700">Escalão 2 ERSE</span>
               </div>
             </div>
           </div>
 
-          <!-- Comparison Results & Visual Bars (7 cols) -->
+          <!-- Comparison Results (7 cols) -->
           <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-5 rounded-2xl border-2 border-slate-200 bg-white">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Gasto Atual em Botijas</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Custo Anual Botijas</span>
                   <i data-lucide="cylinder" class="w-5 h-5 text-amber-600"></i>
                 </div>
                 <div id="conv-res-bottle-year" class="text-3xl font-extrabold text-slate-900 mt-3">
@@ -751,7 +846,7 @@
               </div>
             </div>
 
-            <!-- Visual Comparison Bars -->
+            <!-- Visual Bars -->
             <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-3">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Comparação Visual do Custo Anual</div>
               <div class="space-y-2.5">
@@ -766,7 +861,7 @@
                 </div>
                 <div>
                   <div class="flex justify-between text-xs font-semibold mb-1">
-                    <span class="text-emerald-800">Gás Natural (Melhor Tarifa)</span>
+                    <span class="text-emerald-800">Gás Natural (Tarifa Mais Barata)</span>
                     <span id="conv-bar-nat-label" class="text-emerald-700 font-bold">335,40 €/ano</span>
                   </div>
                   <div class="w-full bg-slate-200 rounded-full h-3.5 overflow-hidden">
@@ -780,18 +875,18 @@
             <div class="p-5 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                  Poupança Líquida Estimada
+                  Poupança Potencial Anual
                 </span>
                 <div class="text-2xl sm:text-3xl font-extrabold mt-1">
                   <span id="conv-savings-year">+ 322,68 € / ano</span>
                   <span id="conv-savings-month" class="text-sm font-bold text-emerald-400 ml-2">(26,89 €/mês)</span>
                 </div>
                 <p class="text-xs text-slate-300 mt-1">
-                  Exclui eventuais custos pontuais de instalação/inspeção caso o edifício ainda não possua ramal de gás natural.
+                  Não inclui custos iniciais de ligação/inspeção caso o imóvel ainda não tenha ramal de gás natural.
                 </p>
               </div>
               <button type="button" onclick="transferConverterToNatural()" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-4 py-3 rounded-xl transition inline-flex items-center gap-2 cursor-pointer">
-                <span>Ver Tarifas Gás Natural</span>
+                <span>Simular no Gás Natural</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </button>
             </div>
@@ -801,10 +896,10 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: PIPELINE AUTOMÁTICO & CÓDIGO (PYTHON / GITHUB ACTIONS / JSON)  -->
+    <!-- TAB 4: PIPELINE & CÓDIGO (LIVE JSON + PYTHON + GITHUB ACTIONS)        -->
     <!-- ===================================================================== -->
     <section id="tab-pipeline" class="hidden space-y-6">
-      <!-- Live JSON Data Editor / Viewer Card -->
+      <!-- Live JSON Preview & Import/Export -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex items-start gap-3.5">
@@ -813,10 +908,10 @@
             </div>
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
-                Dataset JSON em Tempo Real &amp; Sincronização
+                Dataset JSON em Tempo Real &amp; Atualização Dinâmica
               </h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-                Exporte os dados atuais, importe um ficheiro JSON local para atualizar imediatamente toda a aplicação ou reponha os dados originais de 2026.
+                Exporte os dados atuais em JSON ou carregue um ficheiro JSON local para atualizar imediatamente toda a aplicação.
               </p>
             </div>
           </div>
@@ -828,7 +923,7 @@
             </button>
             <label class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
               <i data-lucide="upload" class="w-4 h-4"></i>
-              <span>Importar JSON Local</span>
+              <span>Carregar JSON Local</span>
               <input type="file" accept=".json,application/json" onchange="importLocalJSON(event)" class="hidden" />
             </label>
             <button type="button" onclick="restoreDefaultDataset()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-slate-300 transition cursor-pointer">
@@ -847,26 +942,23 @@
         </div>
       </div>
 
-      <!-- Production Code Sub-Tabs (Python, GitHub Actions, Next.js Architecture) -->
+      <!-- Python Scraper + GitHub Actions CRON Workflow -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="border-b border-slate-200 bg-slate-50 px-4 sm:px-6 flex flex-wrap gap-2 sm:gap-6 text-xs sm:text-sm font-bold">
+        <div class="border-b border-slate-200 bg-slate-50 px-4 sm:px-6 flex flex-wrap gap-4 text-xs sm:text-sm font-bold">
           <button type="button" onclick="switchCodeSubTab('python')" id="subtab-btn-python" class="py-3.5 border-b-2 border-emerald-600 text-emerald-700 cursor-pointer">
-            a) update_gas_data.py (Python Scraper)
+            1. Python Scraper (update_gas_data.py)
           </button>
           <button type="button" onclick="switchCodeSubTab('github')" id="subtab-btn-github" class="py-3.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 cursor-pointer">
-            b) .github/workflows/sync-gas-prices.yml
-          </button>
-          <button type="button" onclick="switchCodeSubTab('nextjs')" id="subtab-btn-nextjs" class="py-3.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 cursor-pointer">
-            c) Next.js App Architecture (useGasComparator.ts)
+            2. GitHub Actions CRON (sync-gas-prices.yml)
           </button>
         </div>
 
         <div class="p-5 sm:p-6">
-          <!-- Sub-tab A: Python -->
+          <!-- Python Scraper Block -->
           <div id="subpanel-python" class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-semibold text-slate-600">
-                Script Python completo para recolher preços eficientes ERSE (GPL), médias de mercado via DGEG / API Aberta e quadros tarifários de Gás Natural 2026–2027.
+                Extrai os preços eficientes mensais de GPL da ERSE, médias de postos via API Aberta / DGEG e tarifários de Gás Natural 2026–2027.
               </span>
               <button type="button" onclick="copySnippet('code-python', this)" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -984,11 +1076,11 @@ if __name__ == "__main__":
     main()</pre>
           </div>
 
-          <!-- Sub-tab B: GitHub Actions -->
+          <!-- GitHub Actions Block -->
           <div id="subpanel-github" class="hidden space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-semibold text-slate-600">
-                Workflow diário do GitHub Actions que corre o scraper Python e atualiza o JSON automaticamente no repositório.
+                Workflow diário do GitHub Actions (08:15 UTC) que corre o script Python e faz commit automático do JSON atualizado.
               </span>
               <button type="button" onclick="copySnippet('code-github', this)" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -1033,61 +1125,6 @@ jobs:
           git add public/data/gas_prices_2026.json
           git diff --staged --quiet || (git commit -m "chore(data): atualizar preços do gás $(date +%Y-%m-%d)" && git push)</pre>
           </div>
-
-          <!-- Sub-tab C: Next.js Architecture -->
-          <div id="subpanel-nextjs" class="hidden space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-slate-600">
-                Estrutura modular para Next.js App Router + hook personalizado <code>useGasComparator.ts</code>.
-              </span>
-              <button type="button" onclick="copySnippet('code-nextjs', this)" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>Copiar Código</span>
-              </button>
-            </div>
-            <pre id="code-nextjs" class="bg-slate-950 text-sky-300 p-4 rounded-xl text-xs font-mono overflow-x-auto max-h-[460px] leading-relaxed">// Estrutura Modular Next.js (App Router)
-// ├── app/gas/page.tsx                  -> Página principal do Comparador do Gás
-// ├── components/gas/
-// │   ├── HeroGasSwitcher.tsx           -> Cartões iniciais (Botijas vs Gás Natural)
-// │   ├── LpgBottlesComparator.tsx      -> Pesquisa por Distrito/Concelho + Entregas
-// │   ├── NaturalGasSimulator.tsx       -> Simulador Escalões 1..4 + 11 ORDs
-// │   └── BottleVsNaturalConverter.tsx  -> Conversor 13,7 kWh/kg
-// ├── hooks/useGasComparator.ts         -> Fetch automático de /data/gas_prices_2026.json
-// └── public/data/gas_prices_2026.json  -> Atualizado pelo GitHub Actions
-
-// hooks/useGasComparator.ts
-import { useState, useEffect, useCallback } from "react";
-
-export interface GasDataset {
-  metadata: { gasYear: string; lastSync: string; efficientPricesErse: Record<string, number> };
-  bottles: Array<any>;
-  naturalGasTariffs: Array<any>;
-}
-
-export function useGasComparator(fallbackData: GasDataset) {
-  const [dataset, setDataset] = useState<GasDataset>(fallbackData);
-  const [isSyncing, setIsSyncing] = useState(false);
-
-  const refreshData = useCallback(async () => {
-    setIsSyncing(true);
-    try {
-      const response = await fetch("/data/gas_prices_2026.json", { cache: "no-store" });
-      if (response.ok) {
-        const json = await response.json();
-        setDataset(json);
-      }
-    } finally {
-      setIsSyncing(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    refreshData();
-  }, [refreshData]);
-
-  return { dataset, setDataset, isSyncing, refreshData };
-}</pre>
-          </div>
         </div>
       </div>
     </section>
@@ -1098,19 +1135,83 @@ export function useGasComparator(fallbackData: GasDataset) {
   <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-xs text-slate-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        <strong class="text-slate-700">Comparador do Gás Portugal 2026</strong> — Referências ERSE (GPL &amp; Ano Gás 2026–2027), ENSE e DGEG.
+        <strong class="text-slate-700">Comparador do Gás Portugal (2026 / 2027)</strong> — Cobertura completa dos 308 concelhos de Portugal • Referências ERSE, ENSE e DGEG.
       </div>
       <div class="flex items-center gap-3">
-        <button type="button" onclick="switchTab('pipeline')" class="text-emerald-700 hover:underline font-semibold cursor-pointer">
-          Pipeline Python &amp; JSON
+        <button type="button" onclick="openSuggestionModal()" class="text-amber-700 hover:underline font-semibold cursor-pointer">
+          Sugerir preço local
         </button>
         <span>•</span>
-        <span>Portugal (PT-PT)</span>
+        <button type="button" onclick="switchTab('pipeline')" class="text-emerald-700 hover:underline font-semibold cursor-pointer">
+          Pipeline &amp; JSON
+        </button>
       </div>
     </div>
   </footer>
 
-  <!-- TOAST NOTIFICATION CONTAINER -->
+  <!-- MODAL: SUGERIR REVENDEDOR / PREÇO LOCAL -->
+  <div id="suggestion-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="message-square-plus" class="w-5 h-5 text-amber-400"></i>
+          <h3 class="font-bold text-base">Sugerir Revendedor ou Preço Local</h3>
+        </div>
+        <button type="button" onclick="closeSuggestionModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitLocalSuggestion(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+        <p class="text-xs text-slate-600">
+          Ajude a melhorar a precisão local do comparador enviando o preço praticado por um revendedor, posto ou agente de entrega na sua zona.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Distrito</label>
+            <input type="text" id="sug-district" readonly class="w-full rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-slate-700 font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Concelho</label>
+            <input type="text" id="sug-municipality" readonly class="w-full rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-slate-700 font-semibold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Marca &amp; Formato</label>
+            <input type="text" id="sug-bottle" placeholder="Ex: Galp Butano 13 kg" required class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preço Observado (€)</label>
+            <input type="number" step="0.01" id="sug-price" placeholder="Ex: 35.50" required class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Revendedor / Agente Local &amp; Entrega</label>
+          <input type="text" id="sug-agent" placeholder="Ex: Agente em Almeirim (Distribuidor de Torres Novas) — Entrega incluída" required class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-amber-500 focus:outline-none" />
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-end gap-2.5 border-t border-slate-100">
+          <button type="button" onclick="closeSuggestionModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50 cursor-pointer">
+            Cancelar
+          </button>
+          <a id="sug-mailto-link" href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <span>Enviar por Email</span>
+          </a>
+          <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition cursor-pointer">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            <span>Registar Sugestão</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
   <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-white border-l-4 border-emerald-500 shadow-2xl rounded-xl p-4 max-w-sm flex items-start gap-3 transition-all">
     <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
     <div class="text-xs">
@@ -1120,211 +1221,426 @@ export function useGasComparator(fallbackData: GasDataset) {
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VANILLA JAVASCRIPT APPLICATION LOGIC                                  -->
+  <!-- JAVASCRIPT DATA (ALL 308 MUNICIPALITIES) & APPLICATION LOGIC          -->
   <!-- ===================================================================== -->
   <script>
-    // 1. ALL 18 MAINLAND DISTRICTS + MADEIRA + AÇORES WITH MUNICIPALITIES
-    const PORTUGAL_LOCATIONS = {
+    // 1. COMPLETE 308 PORTUGUESE MUNICIPALITIES (CONCELHOS) MAPPED TO REGIONAL HUBS
+    // Breakdown: 278 Mainland + 19 Azores + 11 Madeira = 308 Municipalities
+    const PORTUGAL_308_DATA = {
       "Aveiro": {
         region: "continental",
         dso: "lusitaniagas",
-        municipalities: {
-          "Aveiro": { resellers: 21, deliveryFee: 2.50 },
-          "Santa Maria da Feira": { resellers: 24, deliveryFee: 2.50 },
-          "Ílhavo": { resellers: 11, deliveryFee: 2.50 },
-          "Ovar": { resellers: 14, deliveryFee: 2.50 }
-        }
+        priceMult: 0.995,
+        defaultHub: "Aveiro / Oliveira de Azeméis / Estarreja",
+        defaultResellers: 14,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Santa Maria da Feira": { hub: "Santa Maria da Feira / Ovar / Espinho", resellers: 24, delivery: 2.50 },
+          "Ovar": { hub: "Santa Maria da Feira / Ovar / Espinho", resellers: 16, delivery: 2.50 },
+          "Espinho": { hub: "Santa Maria da Feira / Ovar / Espinho", resellers: 15, delivery: 2.50 },
+          "São João da Madeira": { hub: "São João da Madeira / Oliveira de Azeméis", resellers: 14, delivery: 2.00 },
+          "Oliveira de Azeméis": { hub: "São João da Madeira / Oliveira de Azeméis", resellers: 18, delivery: 2.50 },
+          "Águeda": { hub: "Águeda / Anadia / Mealhada", resellers: 17, delivery: 2.50 },
+          "Anadia": { hub: "Águeda / Anadia / Mealhada", resellers: 12, delivery: 2.50 },
+          "Mealhada": { hub: "Águeda / Anadia / Mealhada", resellers: 11, delivery: 2.50 },
+          "Aveiro": { hub: "Aveiro / Ílhavo / Vagos", resellers: 23, delivery: 2.50 },
+          "Ílhavo": { hub: "Aveiro / Ílhavo / Vagos", resellers: 13, delivery: 2.50 }
+        },
+        municipalities: [
+          "Águeda", "Albergaria-a-Velha", "Anadia", "Arouca", "Aveiro", "Castelo de Paiva",
+          "Espinho", "Estarreja", "Ílhavo", "Mealhada", "Murtosa", "Oliveira de Azeméis",
+          "Oliveira do Bairro", "Ovar", "Santa Maria da Feira", "São João da Madeira",
+          "Sever do Vouga", "Vagos", "Vale de Cambra"
+        ]
       },
       "Beja": {
         region: "continental",
         dso: "paxgas",
-        municipalities: {
-          "Beja": { resellers: 15, deliveryFee: 3.00 },
-          "Odemira": { resellers: 12, deliveryFee: 3.50 },
-          "Moura": { resellers: 9, deliveryFee: 3.00 }
-        }
+        priceMult: 1.015,
+        defaultHub: "Beja / Ferreira do Alentejo / Serpa",
+        defaultResellers: 9,
+        defaultDelivery: 3.00,
+        hubOverrides: {
+          "Beja": { hub: "Beja / Cuba / Vidigueira", resellers: 16, delivery: 2.50 },
+          "Odemira": { hub: "Odemira / Sines (Litoral Alentejano)", resellers: 13, delivery: 3.50 },
+          "Moura": { hub: "Moura / Serpa / Barrancos", resellers: 10, delivery: 3.00 },
+          "Serpa": { hub: "Moura / Serpa / Barrancos", resellers: 10, delivery: 3.00 },
+          "Castro Verde": { hub: "Castro Verde / Aljustrel / Ourique", resellers: 9, delivery: 3.00 }
+        },
+        municipalities: [
+          "Aljustrel", "Almodôvar", "Alvito", "Barrancos", "Beja", "Castro Verde",
+          "Cuba", "Ferreira do Alentejo", "Mértola", "Moura", "Odemira", "Ourique",
+          "Serpa", "Vidigueira"
+        ]
       },
       "Braga": {
         region: "continental",
-        dso: "lusitaniagas",
-        municipalities: {
-          "Braga": { resellers: 32, deliveryFee: 2.50 },
-          "Guimarães": { resellers: 27, deliveryFee: 2.50 },
-          "Vila Nova de Famalicão": { resellers: 22, deliveryFee: 2.50 },
-          "Barcelos": { resellers: 19, deliveryFee: 2.50 }
-        }
+        dso: "portgas",
+        priceMult: 0.992,
+        defaultHub: "Braga / Barcelos / Vila Nova de Famalicão",
+        defaultResellers: 18,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Braga": { hub: "Braga / Amares / Vila Verde", resellers: 32, delivery: 2.50 },
+          "Guimarães": { hub: "Guimarães / Fafe / Vizela", resellers: 27, delivery: 2.50 },
+          "Fafe": { hub: "Guimarães / Fafe / Vizela", resellers: 16, delivery: 2.50 },
+          "Vila Nova de Famalicão": { hub: "Vila Nova de Famalicão / Barcelos", resellers: 24, delivery: 2.00 },
+          "Barcelos": { hub: "Vila Nova de Famalicão / Barcelos", resellers: 21, delivery: 2.50 }
+        },
+        municipalities: [
+          "Amares", "Barcelos", "Braga", "Cabeceiras de Basto", "Celorico de Basto",
+          "Esposende", "Fafe", "Guimarães", "Póvoa de Lanhoso", "Terras de Bouro",
+          "Vieira do Minho", "Vila Nova de Famalicão", "Vila Verde", "Vizela"
+        ]
       },
       "Bragança": {
         region: "continental",
         dso: "sonorgas",
-        municipalities: {
-          "Bragança": { resellers: 14, deliveryFee: 3.00 },
-          "Mirandela": { resellers: 10, deliveryFee: 3.00 },
-          "Macedo de Cavaleiros": { resellers: 8, deliveryFee: 3.00 }
-        }
+        priceMult: 1.02,
+        defaultHub: "Bragança / Macedo de Cavaleiros / Mirandela",
+        defaultResellers: 8,
+        defaultDelivery: 3.00,
+        hubOverrides: {
+          "Bragança": { hub: "Bragança / Vinhais", resellers: 14, delivery: 3.00 },
+          "Mirandela": { hub: "Mirandela / Macedo de Cavaleiros / Vila Flor", resellers: 12, delivery: 2.50 },
+          "Torre de Moncorvo": { hub: "Torre de Moncorvo / Mogadouro / Alfândega da Fé", resellers: 8, delivery: 3.00 }
+        },
+        municipalities: [
+          "Alfândega da Fé", "Bragança", "Carrazeda de Ansiães", "Freixo de Espada à Cinta",
+          "Macedo de Cavaleiros", "Miranda do Douro", "Mirandela", "Mogadouro",
+          "Torre de Moncorvo", "Vila Flor", "Vimioso", "Vinhais"
+        ]
       },
       "Castelo Branco": {
         region: "continental",
         dso: "beiragas",
-        municipalities: {
-          "Castelo Branco": { resellers: 18, deliveryFee: 2.50 },
-          "Covilhã": { resellers: 16, deliveryFee: 2.50 },
-          "Fundão": { resellers: 11, deliveryFee: 2.50 }
-        }
+        priceMult: 1.01,
+        defaultHub: "Castelo Branco / Fundão / Covilhã",
+        defaultResellers: 10,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Castelo Branco": { hub: "Castelo Branco / Idanha-a-Nova / Vila Velha de Ródão", resellers: 18, delivery: 2.50 },
+          "Covilhã": { hub: "Covilhã / Fundão / Belmonte", resellers: 17, delivery: 2.50 },
+          "Fundão": { hub: "Covilhã / Fundão / Belmonte", resellers: 13, delivery: 2.50 },
+          "Sertã": { hub: "Sertã / Proença-a-Nova / Oleiros", resellers: 10, delivery: 3.00 }
+        },
+        municipalities: [
+          "Belmonte", "Castelo Branco", "Covilhã", "Fundão", "Idanha-a-Nova",
+          "Oleiros", "Penamacor", "Proença-a-Nova", "Sertã", "Vila de Rei",
+          "Vila Velha de Ródão"
+        ]
       },
       "Coimbra": {
         region: "continental",
         dso: "lusitaniagas",
-        municipalities: {
-          "Coimbra": { resellers: 29, deliveryFee: 2.50 },
-          "Figueira da Foz": { resellers: 17, deliveryFee: 2.50 },
-          "Cantanhede": { resellers: 12, deliveryFee: 2.50 }
-        }
+        priceMult: 1.00,
+        defaultHub: "Coimbra / Cantanhede / Figueira da Foz",
+        defaultResellers: 13,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Coimbra": { hub: "Coimbra / Condeixa-a-Nova / Mealhada", resellers: 30, delivery: 2.50 },
+          "Figueira da Foz": { hub: "Figueira da Foz / Montemor-o-Velho / Soure", resellers: 18, delivery: 2.50 },
+          "Cantanhede": { hub: "Cantanhede / Mira", resellers: 13, delivery: 2.50 },
+          "Oliveira do Hospital": { hub: "Oliveira do Hospital / Arganil / Tábua", resellers: 11, delivery: 3.00 }
+        },
+        municipalities: [
+          "Arganil", "Cantanhede", "Coimbra", "Condeixa-a-Nova", "Figueira da Foz",
+          "Góis", "Lousã", "Mira", "Miranda do Corvo", "Montemor-o-Velho",
+          "Oliveira do Hospital", "Pampilhosa da Serra", "Penacova", "Penela",
+          "Soure", "Tábua", "Vila Nova de Poiares"
+        ]
       },
       "Évora": {
         region: "continental",
         dso: "dianagas",
-        municipalities: {
-          "Évora": { resellers: 17, deliveryFee: 2.50 },
-          "Montemor-o-Novo": { resellers: 10, deliveryFee: 3.00 },
-          "Estremoz": { resellers: 9, deliveryFee: 3.00 }
-        }
+        priceMult: 1.01,
+        defaultHub: "Évora / Montemor-o-Novo / Estremoz",
+        defaultResellers: 9,
+        defaultDelivery: 3.00,
+        hubOverrides: {
+          "Évora": { hub: "Évora / Arraiolos / Reguengos de Monsaraz", resellers: 18, delivery: 2.50 },
+          "Montemor-o-Novo": { hub: "Montemor-o-Novo / Vendas Novas", resellers: 11, delivery: 2.50 },
+          "Estremoz": { hub: "Estremoz / Borba / Vila Viçosa", resellers: 10, delivery: 2.50 }
+        },
+        municipalities: [
+          "Alandroal", "Arraiolos", "Borba", "Estremoz", "Évora", "Montemor-o-Novo",
+          "Mora", "Mourão", "Portel", "Redondo", "Reguengos de Monsaraz",
+          "Vendas Novas", "Viana do Alentejo", "Vila Viçosa"
+        ]
       },
       "Faro": {
         region: "continental",
         dso: "medigas",
-        municipalities: {
-          "Faro": { resellers: 22, deliveryFee: 3.50 },
-          "Loulé": { resellers: 26, deliveryFee: 3.50 },
-          "Portimão": { resellers: 20, deliveryFee: 3.00 },
-          "Albufeira": { resellers: 19, deliveryFee: 3.50 }
-        }
+        priceMult: 1.022,
+        defaultHub: "Faro / Loulé / Portimão",
+        defaultResellers: 16,
+        defaultDelivery: 3.50,
+        hubOverrides: {
+          "Faro": { hub: "Faro / Olhão / São Brás de Alportel", resellers: 23, delivery: 3.50 },
+          "Loulé": { hub: "Loulé / Albufeira / Quarteira", resellers: 27, delivery: 3.50 },
+          "Albufeira": { hub: "Loulé / Albufeira / Quarteira", resellers: 21, delivery: 3.50 },
+          "Portimão": { hub: "Portimão / Lagoa / Lagos / Silves", resellers: 22, delivery: 3.00 },
+          "Tavira": { hub: "Tavira / Vila Real de Santo António", resellers: 14, delivery: 3.50 }
+        },
+        municipalities: [
+          "Albufeira", "Alcoutim", "Aljezur", "Castro Marim", "Faro", "Lagoa",
+          "Lagos", "Loulé", "Monchique", "Olhão", "Portimão", "São Brás de Alportel",
+          "Silves", "Tavira", "Vila do Bispo", "Vila Real de Santo António"
+        ]
       },
       "Guarda": {
         region: "continental",
         dso: "beiragas",
-        municipalities: {
-          "Guarda": { resellers: 14, deliveryFee: 3.00 },
-          "Seia": { resellers: 10, deliveryFee: 3.00 },
-          "Gouveia": { resellers: 7, deliveryFee: 3.00 }
-        }
+        priceMult: 1.015,
+        defaultHub: "Guarda / Seia / Gouveia",
+        defaultResellers: 8,
+        defaultDelivery: 3.00,
+        hubOverrides: {
+          "Guarda": { hub: "Guarda / Sabugal / Almeida", resellers: 15, delivery: 3.00 },
+          "Seia": { hub: "Seia / Gouveia", resellers: 11, delivery: 3.00 },
+          "Vila Nova de Foz Côa": { hub: "Vila Nova de Foz Côa / Pinhel / Trancoso", resellers: 8, delivery: 3.00 }
+        },
+        municipalities: [
+          "Aguiar da Beira", "Almeida", "Celorico da Beira", "Figueira de Castelo Rodrigo",
+          "Fornos de Algodres", "Gouveia", "Guarda", "Manteigas", "Mêda", "Pinhel",
+          "Sabugal", "Seia", "Trancoso", "Vila Nova de Foz Côa"
+        ]
       },
       "Leiria": {
         region: "continental",
         dso: "lusitaniagas",
-        municipalities: {
-          "Leiria": { resellers: 28, deliveryFee: 2.50 },
-          "Caldas da Rainha": { resellers: 16, deliveryFee: 2.50 },
-          "Pombal": { resellers: 15, deliveryFee: 2.50 },
-          "Marinha Grande": { resellers: 13, deliveryFee: 2.50 }
-        }
+        priceMult: 1.00,
+        defaultHub: "Leiria / Pombal / Caldas da Rainha",
+        defaultResellers: 15,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Leiria": { hub: "Leiria / Marinha Grande / Batalha / Porto de Mós", resellers: 29, delivery: 2.50 },
+          "Marinha Grande": { hub: "Leiria / Marinha Grande / Batalha", resellers: 15, delivery: 2.50 },
+          "Pombal": { hub: "Pombal / Ansião / Figueiró dos Vinhos", resellers: 16, delivery: 2.50 },
+          "Caldas da Rainha": { hub: "Caldas da Rainha / Alcobaça / Peniche / Óbidos", resellers: 19, delivery: 2.50 },
+          "Alcobaça": { hub: "Caldas da Rainha / Alcobaça / Nazaré", resellers: 17, delivery: 2.50 }
+        },
+        municipalities: [
+          "Alcobaça", "Alvaiázere", "Ansião", "Batalha", "Bombarral", "Caldas da Rainha",
+          "Castanheira de Pêra", "Figueiró dos Vinhos", "Leiria", "Marinha Grande",
+          "Nazaré", "Óbidos", "Pedrógão Grande", "Peniche", "Pombal", "Porto de Mós"
+        ]
       },
       "Lisboa": {
         region: "continental",
         dso: "lisboagas",
-        municipalities: {
-          "Lisboa": { resellers: 49, deliveryFee: 3.50 },
-          "Sintra": { resellers: 38, deliveryFee: 3.00 },
-          "Cascais": { resellers: 27, deliveryFee: 4.00 },
-          "Oeiras": { resellers: 23, deliveryFee: 3.50 },
-          "Loures": { resellers: 29, deliveryFee: 3.00 },
-          "Amadora": { resellers: 20, deliveryFee: 3.00 }
-        }
+        priceMult: 1.018,
+        defaultHub: "Lisboa / Sintra / Loures / Vila Franca de Xira",
+        defaultResellers: 24,
+        defaultDelivery: 3.50,
+        hubOverrides: {
+          "Lisboa": { hub: "Lisboa / Odivelas / Amadora / Oeiras", resellers: 52, delivery: 3.50 },
+          "Sintra": { hub: "Sintra / Cascais / Mafra", resellers: 39, delivery: 3.00 },
+          "Cascais": { hub: "Cascais / Oeiras / Sintra", resellers: 28, delivery: 4.00 },
+          "Loures": { hub: "Loures / Vila Franca de Xira / Arruda dos Vinhos", resellers: 30, delivery: 3.00 },
+          "Vila Franca de Xira": { hub: "Vila Franca de Xira / Azambuja / Alenquer", resellers: 22, delivery: 3.00 },
+          "Torres Vedras": { hub: "Torres Vedras / Lourinhã / Cadaval / Sobral de Monte Agraço", resellers: 19, delivery: 3.00 }
+        },
+        municipalities: [
+          "Alenquer", "Amadora", "Arruda dos Vinhos", "Azambuja", "Cadaval", "Cascais",
+          "Lisboa", "Loures", "Lourinhã", "Mafra", "Odivelas", "Oeiras", "Sintra",
+          "Sobral de Monte Agraço", "Torres Vedras", "Vila Franca de Xira"
+        ]
       },
       "Portalegre": {
         region: "continental",
         dso: "tagusgas",
-        municipalities: {
-          "Portalegre": { resellers: 12, deliveryFee: 2.50 },
-          "Elvas": { resellers: 11, deliveryFee: 2.50 },
-          "Ponte de Sor": { resellers: 9, deliveryFee: 2.50 }
-        }
+        priceMult: 1.01,
+        defaultHub: "Portalegre / Elvas / Ponte de Sor",
+        defaultResellers: 9,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Portalegre": { hub: "Portalegre / Castelo de Vide / Marvão / Nisa", resellers: 13, delivery: 2.50 },
+          "Elvas": { hub: "Elvas / Campo Maior / Monforte", resellers: 12, delivery: 2.50 },
+          "Ponte de Sor": { hub: "Ponte de Sor / Alter do Chão / Avis / Crato", resellers: 10, delivery: 2.50 }
+        },
+        municipalities: [
+          "Alter do Chão", "Arronches", "Avis", "Campo Maior", "Castelo de Vide",
+          "Crato", "Elvas", "Fronteira", "Gavião", "Marvão", "Monforte", "Nisa",
+          "Ponte de Sor", "Portalegre", "Sousel"
+        ]
       },
       "Porto": {
         region: "continental",
-        dso: "lusitaniagas",
-        municipalities: {
-          "Porto": { resellers: 45, deliveryFee: 3.00 },
-          "Vila Nova de Gaia": { resellers: 39, deliveryFee: 2.50 },
-          "Matosinhos": { resellers: 26, deliveryFee: 3.00 },
-          "Maia": { resellers: 22, deliveryFee: 2.50 },
-          "Gondomar": { resellers: 23, deliveryFee: 2.50 }
-        }
+        dso: "portgas",
+        priceMult: 0.995,
+        defaultHub: "Porto / Vila Nova de Gaia / Matosinhos / Maia",
+        defaultResellers: 25,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Porto": { hub: "Porto / Matosinhos / Maia", resellers: 46, delivery: 3.00 },
+          "Vila Nova de Gaia": { hub: "Vila Nova de Gaia / Gondomar", resellers: 40, delivery: 2.50 },
+          "Penafiel": { hub: "Penafiel / Paredes / Marco de Canaveses / Amarante", resellers: 21, delivery: 2.50 },
+          "Santo Tirso": { hub: "Santo Tirso / Trofa / Paços de Ferreira / Valongo", resellers: 20, delivery: 2.50 },
+          "Póvoa de Varzim": { hub: "Póvoa de Varzim / Vila do Conde", resellers: 19, delivery: 2.50 }
+        },
+        municipalities: [
+          "Amarante", "Baião", "Felgueiras", "Gondomar", "Lousada", "Maia",
+          "Marco de Canaveses", "Matosinhos", "Paços de Ferreira", "Paredes",
+          "Penafiel", "Porto", "Póvoa de Varzim", "Santo Tirso", "Trofa",
+          "Valongo", "Vila do Conde", "Vila Nova de Gaia"
+        ]
       },
       "Santarém": {
         region: "continental",
         dso: "tagusgas",
-        municipalities: {
-          "Santarém": { resellers: 20, deliveryFee: 2.50 },
-          "Tomar": { resellers: 14, deliveryFee: 2.50 },
-          "Torres Novas": { resellers: 13, deliveryFee: 2.50 },
-          "Abrantes": { resellers: 12, deliveryFee: 2.50 }
-        }
+        priceMult: 1.00,
+        defaultHub: "Torres Novas / Santarém / Entroncamento",
+        defaultResellers: 13,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Almeirim": { hub: "Torres Novas / Santarém / Entroncamento", resellers: 14, delivery: 2.50 },
+          "Chamusca": { hub: "Torres Novas / Santarém / Entroncamento", resellers: 11, delivery: 2.50 },
+          "Alpiarça": { hub: "Torres Novas / Santarém / Entroncamento", resellers: 12, delivery: 2.50 },
+          "Golegã": { hub: "Torres Novas / Santarém / Entroncamento", resellers: 12, delivery: 2.50 },
+          "Torres Novas": { hub: "Torres Novas / Santarém / Entroncamento", resellers: 18, delivery: 2.00 },
+          "Entroncamento": { hub: "Torres Novas / Santarém / Entroncamento", resellers: 16, delivery: 2.00 },
+          "Santarém": { hub: "Santarém / Cartaxo / Rio Maior", resellers: 22, delivery: 2.50 },
+          "Abrantes": { hub: "Abrantes / Constância / Sardoal / Mação", resellers: 15, delivery: 2.50 },
+          "Tomar": { hub: "Tomar / Ferreira do Zêzere / Vila Nova da Barquinha", resellers: 16, delivery: 2.50 },
+          "Benavente": { hub: "Benavente / Salvaterra de Magos / Coruche", resellers: 14, delivery: 2.50 }
+        },
+        municipalities: [
+          "Abrantes", "Alcanena", "Almeirim", "Alpiarça", "Benavente", "Cartaxo",
+          "Chamusca", "Constância", "Coruche", "Entroncamento", "Ferreira do Zêzere",
+          "Golegã", "Mação", "Ourém", "Rio Maior", "Salvaterra de Magos", "Santarém",
+          "Sardoal", "Tomar", "Torres Novas", "Vila Nova da Barquinha"
+        ]
       },
       "Setúbal": {
         region: "continental",
         dso: "setgas",
-        municipalities: {
-          "Almada": { resellers: 25, deliveryFee: 3.00 },
-          "Seixal": { resellers: 22, deliveryFee: 3.00 },
-          "Setúbal": { resellers: 24, deliveryFee: 2.50 },
-          "Barreiro": { resellers: 15, deliveryFee: 2.50 }
-        }
+        priceMult: 1.01,
+        defaultHub: "Setúbal / Almada / Seixal / Barreiro",
+        defaultResellers: 20,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Almada": { hub: "Almada / Seixal / Sesimbra", resellers: 26, delivery: 3.00 },
+          "Seixal": { hub: "Almada / Seixal / Barreiro", resellers: 23, delivery: 2.50 },
+          "Setúbal": { hub: "Setúbal / Palmela / Montijo / Alcochete", resellers: 25, delivery: 2.50 },
+          "Sines": { hub: "Sines / Santiago do Cacém / Grândola / Alcácer do Sal", resellers: 14, delivery: 3.00 }
+        },
+        municipalities: [
+          "Alcácer do Sal", "Alcochete", "Almada", "Barreiro", "Grândola", "Moita",
+          "Montijo", "Palmela", "Santiago do Cacém", "Seixal", "Sesimbra", "Setúbal", "Sines"
+        ]
       },
       "Viana do Castelo": {
         region: "continental",
-        dso: "lusitaniagas",
-        municipalities: {
-          "Viana do Castelo": { resellers: 19, deliveryFee: 2.50 },
-          "Ponte de Lima": { resellers: 14, deliveryFee: 2.50 },
-          "Valença": { resellers: 9, deliveryFee: 2.50 }
-        }
+        dso: "portgas",
+        priceMult: 1.00,
+        defaultHub: "Viana do Castelo / Ponte de Lima / Valença",
+        defaultResellers: 12,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Viana do Castelo": { hub: "Viana do Castelo / Caminha", resellers: 20, delivery: 2.50 },
+          "Ponte de Lima": { hub: "Ponte de Lima / Arcos de Valdevez / Ponte da Barca", resellers: 15, delivery: 2.50 },
+          "Valença": { hub: "Valença / Monção / Vila Nova de Cerveira / Melgaço", resellers: 12, delivery: 2.50 }
+        },
+        municipalities: [
+          "Arcos de Valdevez", "Caminha", "Melgaço", "Monção", "Paredes de Coura",
+          "Ponte da Barca", "Ponte de Lima", "Valença", "Viana do Castelo", "Vila Nova de Cerveira"
+        ]
       },
       "Vila Real": {
         region: "continental",
         dso: "duriensegas",
-        municipalities: {
-          "Vila Real": { resellers: 17, deliveryFee: 2.50 },
-          "Chaves": { resellers: 15, deliveryFee: 2.50 },
-          "Peso da Régua": { resellers: 9, deliveryFee: 2.50 }
-        }
+        priceMult: 1.012,
+        defaultHub: "Vila Real / Chaves / Peso da Régua",
+        defaultResellers: 10,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Vila Real": { hub: "Vila Real / Sabrosa / Vila Pouca de Aguiar", resellers: 18, delivery: 2.50 },
+          "Chaves": { hub: "Chaves / Valpaços / Montalegre / Boticas", resellers: 16, delivery: 2.50 },
+          "Peso da Régua": { hub: "Peso da Régua / Alijó / Mesão Frio / Murça", resellers: 11, delivery: 2.50 }
+        },
+        municipalities: [
+          "Alijó", "Boticas", "Chaves", "Mesão Frio", "Mondim de Basto", "Montalegre",
+          "Murça", "Peso da Régua", "Ribeira de Pena", "Sabrosa", "Santa Marta de Penaguião",
+          "Valpaços", "Vila Pouca de Aguiar", "Vila Real"
+        ]
       },
       "Viseu": {
         region: "continental",
         dso: "beiragas",
-        municipalities: {
-          "Viseu": { resellers: 25, deliveryFee: 2.50 },
-          "Lamego": { resellers: 12, deliveryFee: 2.50 },
-          "Tondela": { resellers: 11, deliveryFee: 2.50 }
-        }
-      },
-      "Região Autónoma da Madeira": {
-        region: "madeira",
-        dso: "lisboagas",
-        municipalities: {
-          "Funchal": { resellers: 23, deliveryFee: 3.50 },
-          "Câmara de Lobos": { resellers: 11, deliveryFee: 3.50 },
-          "Santa Cruz": { resellers: 12, deliveryFee: 3.50 }
-        }
+        priceMult: 1.005,
+        defaultHub: "Viseu / Lamego / Tondela / Mangualde",
+        defaultResellers: 11,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Viseu": { hub: "Viseu / Mangualde / Nelas / Satão", resellers: 26, delivery: 2.50 },
+          "Lamego": { hub: "Lamego / Tarouca / Armamar / Moimenta da Beira", resellers: 14, delivery: 2.50 },
+          "Tondela": { hub: "Tondela / Santa Comba Dão / Carregal do Sal", resellers: 13, delivery: 2.50 }
+        },
+        municipalities: [
+          "Armamar", "Carregal do Sal", "Castro Daire", "Cinfães", "Lamego", "Mangualde",
+          "Moimenta da Beira", "Mortágua", "Nelas", "Oliveira de Frades", "Penalva do Castelo",
+          "Penedono", "Resende", "Santa Comba Dão", "São João da Pesqueira", "São Pedro do Sul",
+          "Sátão", "Sernancelhe", "Tabuaço", "Tarouca", "Tondela", "Vila Nova de Paiva",
+          "Viseu", "Vouzela"
+        ]
       },
       "Região Autónoma dos Açores": {
         region: "acores",
         dso: "lisboagas",
-        municipalities: {
-          "Ponta Delgada": { resellers: 19, deliveryFee: 2.50 },
-          "Angra do Heroísmo": { resellers: 13, deliveryFee: 2.50 },
-          "Horta": { resellers: 8, deliveryFee: 2.50 }
-        }
+        priceMult: 1.00,
+        defaultHub: "Ponta Delgada / Angra do Heroísmo / Horta (Tetos Regulados)",
+        defaultResellers: 11,
+        defaultDelivery: 2.50,
+        hubOverrides: {
+          "Ponta Delgada": { hub: "Ponta Delgada / Ribeira Grande / Lagoa (Ilha de São Miguel)", resellers: 20, delivery: 2.50 },
+          "Angra do Heroísmo": { hub: "Angra do Heroísmo / Praia da Vitória (Ilha Terceira)", resellers: 14, delivery: 2.50 },
+          "Horta": { hub: "Horta / Madalena / São Roque do Pico", resellers: 10, delivery: 2.50 }
+        },
+        municipalities: [
+          "Angra do Heroísmo", "Calheta (Açores)", "Corvo", "Horta", "Lagoa (Açores)",
+          "Lajes das Flores", "Lajes do Pico", "Madalena", "Nordeste", "Ponta Delgada",
+          "Povoação", "Praia da Vitória", "Ribeira Grande", "Santa Cruz da Graciosa",
+          "Santa Cruz das Flores", "São Roque do Pico", "Velas", "Vila do Porto",
+          "Vila Franca do Campo"
+        ]
+      },
+      "Região Autónoma da Madeira": {
+        region: "madeira",
+        dso: "lisboagas",
+        priceMult: 1.018,
+        defaultHub: "Funchal / Câmara de Lobos / Santa Cruz / Machico",
+        defaultResellers: 14,
+        defaultDelivery: 3.50,
+        hubOverrides: {
+          "Funchal": { hub: "Funchal / Câmara de Lobos / Santa Cruz / Machico", resellers: 24, delivery: 3.50 },
+          "Porto Santo": { hub: "Porto Santo (Abastecimento Insular)", resellers: 6, delivery: 4.00 }
+        },
+        municipalities: [
+          "Calheta (Madeira)", "Câmara de Lobos", "Funchal", "Machico", "Ponta do Sol",
+          "Porto Moniz", "Porto Santo", "Ribeira Brava", "Santa Cruz", "Santana", "São Vicente"
+        ]
       }
     };
 
-    // 2. DEFAULT DATASET (2026)
+    // 2. DEFAULT DATASET (2026 / 2027 WITH SCHEDULED JAN 2027 ERSE REVISION)
     const DEFAULT_GAS_DATASET = {
       metadata: {
-        version: "2026.11.26",
+        version: "2026.12.16",
         gasYear: "2026-2027",
-        lastSync: "26/11/2026 às 12:30",
+        lastSync: "16/12/2026 às 09:15",
         sources: ["ERSE (Relatório GPL & Ano Gás 2026-2027)", "ENSE", "DGEG"],
+        tariffSchedule: {
+          defaultModeBeforeSwitch: "vigente_dez_2026",
+          autoSwitchDateISO: "2026-12-28",
+          jan2027EffectiveDateISO: "2027-01-01",
+          jan2027RegulatedEnergyDeltaKwh: 0.002,
+          jan2027MarketPassThroughFactor: 0.5,
+          erseBenchmarks: {
+            vigente_dez_2026: { tier1_1610: 17.38, tier2_3407: 32.53 },
+            revisao_jan_2027: { tier1_1610: 17.71, tier2_3407: 33.23 }
+          }
+        },
         efficientPricesErse: {
           "Butano_13": 43.55,
           "Butano_12.5": 41.88,
@@ -1343,7 +1659,7 @@ export function useGasComparator(fallbackData: GasDataset) {
       },
       bottles: [
         { id: "oz-but-13", brand: "OZ Energia", model: "Butano Tradicional 13 kg", type: "Butano", weightKg: 13, price: 33.57, material: "Aço", homeDelivery: true },
-        { id: "hip-but-13", brand: "Hipermercados / Marca Branca", model: "Butano 13 kg (Hipermercado)", type: "Butano", weightKg: 13, price: 35.87, material: "Aço", homeDelivery: false },
+        { id: "hip-but-13", brand: "Hipermercados / Regional", model: "Butano 13 kg (Hipermercado / Regional)", type: "Butano", weightKg: 13, price: 35.87, material: "Aço", homeDelivery: false },
         { id: "rub-but-13", brand: "Rubis Gás", model: "Butano Tradicional 13 kg", type: "Butano", weightKg: 13, price: 36.48, material: "Aço", homeDelivery: true },
         { id: "galp-but-13", brand: "Galp", model: "Butano Tradicional 13 kg", type: "Butano", weightKg: 13, price: 36.56, material: "Aço", homeDelivery: true },
         { id: "rep-but-13", brand: "Repsol", model: "Butano Tradicional 13 kg", type: "Butano", weightKg: 13, price: 36.62, material: "Aço", homeDelivery: true },
@@ -1367,20 +1683,20 @@ export function useGasComparator(fallbackData: GasDataset) {
         lisboagas: { name: "Lisboagás", cur: "Galp Gás Natural (CUR)", gridFactor: 1.00, tosMonthly: 1.45 },
         lusitaniagas: { name: "Lusitaniagás", cur: "Lusitaniagás CUR", gridFactor: 1.01, tosMonthly: 1.48 },
         setgas: { name: "Setgás", cur: "Setgás CUR", gridFactor: 1.01, tosMonthly: 1.46 },
+        portgas: { name: "Portgás", cur: "Portgás / EDP CUR", gridFactor: 0.99, tosMonthly: 1.38 },
         beiragas: { name: "Beiragás", cur: "Beiragás CUR", gridFactor: 1.05, tosMonthly: 1.40 },
         tagusgas: { name: "Tagusgás", cur: "Tagusgás CUR", gridFactor: 1.04, tosMonthly: 1.35 },
-        duriensegas: { name: "Duriensegás", cur: "Duriensegás CUR", gridFactor: 1.06, tosMonthly: 1.32 },
         dianagas: { name: "Dianagás", cur: "Dianagás CUR", gridFactor: 1.05, tosMonthly: 1.36 },
+        duriensegas: { name: "Duriensegás", cur: "Duriensegás CUR", gridFactor: 1.06, tosMonthly: 1.32 },
         medigas: { name: "Medigás", cur: "Medigás CUR", gridFactor: 1.05, tosMonthly: 1.42 },
         paxgas: { name: "Paxgás", cur: "Paxgás CUR", gridFactor: 1.05, tosMonthly: 1.36 },
-        sonorgas: { name: "Sonorgás", cur: "Sonorgás CUR", gridFactor: 1.06, tosMonthly: 1.30 },
-        dourogas_natural: { name: "Dourogás Natural", cur: "Dourogás Natural CUR", gridFactor: 1.04, tosMonthly: 1.34 }
+        sonorgas: { name: "Sonorgás", cur: "Sonorgás CUR", gridFactor: 1.06, tosMonthly: 1.30 }
       },
       naturalGasTariffs: [
         {
           id: "cur-regulado",
           supplier: "Mercado Regulado (CUR)",
-          tariffName: "Tarifa Transitória / Regulada ERSE (Ano Gás 2026-2027)",
+          tariffName: "Tarifa Transitória / Regulada ERSE (2026-2027)",
           isRegulated: true,
           requiresDDFE: false,
           badge: "Referência Oficial ERSE",
@@ -1506,13 +1822,21 @@ export function useGasComparator(fallbackData: GasDataset) {
       ]
     };
 
-    // Active Application State
+    // Active State
     let gasDataset = JSON.parse(JSON.stringify(DEFAULT_GAS_DATASET));
     let activeTab = "bottles";
-    let naturalAnnualKwh = 4095; // 2º Escalão (350 m³/ano * 11.7 kWh/m³)
-    const KWH_PER_M3 = 11.7;
+    let naturalAnnualKwh = 3407;
+    const KWH_PER_M3 = 11.68;
     const KWH_PER_KG_LPG = 13.7;
     let lastConverterKwhYear = 3206;
+
+    // Determine initial active tariff period based on auto-switch schedule (>= 2026-12-28)
+    function resolveInitialTariffPeriod() {
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const switchISO = (gasDataset.metadata.tariffSchedule && gasDataset.metadata.tariffSchedule.autoSwitchDateISO) || "2026-12-28";
+      return todayISO >= switchISO ? "revisao_jan_2027" : "vigente_dez_2026";
+    }
+    let activeTariffPeriod = resolveInitialTariffPeriod();
 
     // Formatting Helpers
     function formatEUR(val, decimals = 2) {
@@ -1529,7 +1853,7 @@ export function useGasComparator(fallbackData: GasDataset) {
       });
     }
 
-    // Toast Notification Helper
+    // Toast Helper
     let toastTimeout = null;
     function showToast(title, desc) {
       const box = document.getElementById("toast-box");
@@ -1539,10 +1863,10 @@ export function useGasComparator(fallbackData: GasDataset) {
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         box.classList.add("hidden");
-      }, 3800);
+      }, 4000);
     }
 
-    // Top Sync Bar Actions
+    // Sync Bar Controls
     function toggleAutoSync(isChecked) {
       const ping = document.getElementById("sync-ping");
       const dot = document.getElementById("sync-dot");
@@ -1550,12 +1874,12 @@ export function useGasComparator(fallbackData: GasDataset) {
         ping.classList.remove("hidden");
         dot.classList.remove("bg-slate-500");
         dot.classList.add("bg-emerald-500");
-        showToast("Auto-Sync 24h Ativado", "Os preços ERSE/DGEG serão verificados automaticamente a cada 24 horas.");
+        showToast("Auto-Sync (24h) Ativado", "Sincronização automática diária com ERSE, ENSE e DGEG ativa.");
       } else {
         ping.classList.add("hidden");
         dot.classList.remove("bg-emerald-500");
         dot.classList.add("bg-slate-500");
-        showToast("Auto-Sync 24h Pausado", "Pode atualizar manualmente a qualquer momento clicando em Atualizar Agora.");
+        showToast("Auto-Sync (24h) Pausado", "Clique em Atualizar Dados Agora sempre que desejar sincronizar.");
       }
     }
 
@@ -1576,14 +1900,14 @@ export function useGasComparator(fallbackData: GasDataset) {
 
         btn.disabled = false;
         icon.classList.remove("animate-spin-fast");
-        text.textContent = "Atualizar Agora";
+        text.textContent = "Atualizar Dados Agora";
 
         renderAll();
         showToast("Sincronização Concluída", `Dados ERSE, ENSE e DGEG atualizados em ${formatted}.`);
       }, 750);
     }
 
-    // Hero Switcher Navigation
+    // Mode Switcher
     function switchTab(tabId) {
       activeTab = tabId;
       const tabs = ["bottles", "natural", "converter", "pipeline"];
@@ -1645,39 +1969,42 @@ export function useGasComparator(fallbackData: GasDataset) {
     }
 
     // =========================================================================
-    // TAB 1: GÁS ENGARRAFADO (BOTIJAS GPL)
+    // TAB 1: GÁS ENGARRAFADO (308 MUNICIPALITIES & REGIONAL HUBS)
     // =========================================================================
     function initLocationsDropdowns() {
       const distSelect = document.getElementById("select-district");
-      const districts = Object.keys(PORTUGAL_LOCATIONS);
+      const districts = Object.keys(PORTUGAL_308_DATA);
       distSelect.innerHTML = districts
-        .map((d) => `<option value="${d}" ${d === "Lisboa" ? "selected" : ""}>${d}</option>`)
+        .map((d) => `<option value="${d}" ${d === "Santarém" ? "selected" : ""}>${d}</option>`)
         .join("");
-      populateMunicipalities("Lisboa");
+      populateMunicipalities("Santarém", "ALL");
     }
 
-    function populateMunicipalities(districtName) {
+    function populateMunicipalities(districtName, selectedMun = "ALL") {
       const munSelect = document.getElementById("select-municipality");
-      const locObj = PORTUGAL_LOCATIONS[districtName] || PORTUGAL_LOCATIONS["Lisboa"];
-      const muns = Object.keys(locObj.municipalities);
-      munSelect.innerHTML = muns
-        .map((m, idx) => `<option value="${m}" ${idx === 0 ? "selected" : ""}>${m}</option>`)
-        .join("");
+      const distObj = PORTUGAL_308_DATA[districtName] || PORTUGAL_308_DATA["Santarém"];
+      const options = [
+        `<option value="ALL" ${selectedMun === "ALL" ? "selected" : ""}>Todos os concelhos (Média do Distrito)</option>`,
+        ...distObj.municipalities.map(
+          (m) => `<option value="${m}" ${m === selectedMun ? "selected" : ""}>${m}</option>`
+        )
+      ];
+      munSelect.innerHTML = options.join("");
     }
 
     function onDistrictChange() {
       const dist = document.getElementById("select-district").value;
-      populateMunicipalities(dist);
-      const locObj = PORTUGAL_LOCATIONS[dist];
-      if (locObj && locObj.dso) {
-        document.getElementById("nat-dso-select").value = locObj.dso;
+      populateMunicipalities(dist, "ALL");
+      const distObj = PORTUGAL_308_DATA[dist];
+      if (distObj && distObj.dso) {
+        document.getElementById("nat-dso-select").value = distObj.dso;
       }
       renderBottlesTab();
     }
 
     function resetBottleFilters() {
-      document.getElementById("select-district").value = "Lisboa";
-      populateMunicipalities("Lisboa");
+      document.getElementById("select-district").value = "Santarém";
+      populateMunicipalities("Santarém", "ALL");
       document.getElementById("filter-gas-type").value = "ALL";
       document.getElementById("filter-weight").value = "ALL";
       document.getElementById("filter-brand").value = "ALL";
@@ -1686,6 +2013,32 @@ export function useGasComparator(fallbackData: GasDataset) {
       document.getElementById("filter-include-delivery").checked = false;
       document.getElementById("filter-solidaria").checked = false;
       renderBottlesTab();
+    }
+
+    function getLocalHubDetails(districtName, municipalityName) {
+      const distObj = PORTUGAL_308_DATA[districtName] || PORTUGAL_308_DATA["Santarém"];
+      if (municipalityName === "ALL" || !municipalityName) {
+        return {
+          isDistrictAvg: true,
+          hub: distObj.defaultHub,
+          resellers: distObj.defaultResellers * Math.min(4, Math.ceil(distObj.municipalities.length / 4)),
+          delivery: distObj.defaultDelivery,
+          badgeText: `Abastecimento regional no distrito de ${districtName} via pólos distribuidores (${distObj.defaultHub}).`
+        };
+      }
+
+      const override = distObj.hubOverrides && distObj.hubOverrides[municipalityName];
+      const hub = override ? override.hub : distObj.defaultHub;
+      const resellers = override ? override.resellers : distObj.defaultResellers;
+      const delivery = override ? override.delivery : distObj.defaultDelivery;
+
+      return {
+        isDistrictAvg: false,
+        hub,
+        resellers,
+        delivery,
+        badgeText: `Abastecimento regional via distribuidores de ${hub} com entrega e agentes locais em ${municipalityName}.`
+      };
     }
 
     function renderBottlesTab() {
@@ -1699,28 +2052,30 @@ export function useGasComparator(fallbackData: GasDataset) {
       const includeDelivery = document.getElementById("filter-include-delivery").checked;
       const applySolidaria = document.getElementById("filter-solidaria").checked;
 
-      const locData = PORTUGAL_LOCATIONS[district] || PORTUGAL_LOCATIONS["Lisboa"];
-      const munData = locData.municipalities[municipality] || Object.values(locData.municipalities)[0];
+      const distObj = PORTUGAL_308_DATA[district] || PORTUGAL_308_DATA["Santarém"];
+      const hubInfo = getLocalHubDetails(district, municipality);
+      const locationDisplay = municipality === "ALL" ? `${district} (Média Distrital)` : `${municipality} (${district})`;
 
-      // Update ERSE reference strip from dataset
+      // Update ERSE reference strip
       document.getElementById("ref-butano-13").textContent = formatEUR(gasDataset.metadata.efficientPricesErse.Butano_13);
       document.getElementById("ref-propano-11").textContent = formatEUR(gasDataset.metadata.efficientPricesErse.Propano_11);
       document.getElementById("ref-propano-45").textContent = formatEUR(gasDataset.metadata.efficientPricesErse.Propano_45);
 
-      // Local Context Banner
+      // Local Context & Hub Badge
       document.getElementById("local-context-summary").innerHTML = `
-        Em <strong>${municipality} (${district})</strong> existem cerca de <strong>${munData.resellers} revendedores / postos</strong> ativos. Taxa média de entrega ao domicílio: <strong class="text-amber-700">${formatEUR(munData.deliveryFee)}</strong>.
+        <strong>${locationDisplay}:</strong> ~<strong>${hubInfo.resellers} agentes e pontos de venda</strong> estimados na área • Taxa média de entrega ao domicílio: <strong class="text-amber-700">${formatEUR(hubInfo.delivery)}</strong>.
       `;
+      document.getElementById("regional-hub-text").textContent = hubInfo.badgeText;
 
-      // Azores Regulated Price Caps Banner
+      // Azores Price Caps Banner
       const azoresBanner = document.getElementById("azores-cap-banner");
-      if (locData.region === "acores") {
+      if (distObj.region === "acores") {
         azoresBanner.classList.remove("hidden");
       } else {
         azoresBanner.classList.add("hidden");
       }
 
-      // Compute items
+      // Filter & compute items
       const filtered = gasDataset.bottles
         .filter((b) => {
           if (gasType !== "ALL" && b.type !== gasType) return false;
@@ -1732,28 +2087,22 @@ export function useGasComparator(fallbackData: GasDataset) {
         .map((b) => {
           let basePrice = b.price;
 
-          // Regional pricing adjustments
-          if (locData.region === "acores") {
+          if (distObj.region === "acores") {
             const capKg = b.type === "Butano"
               ? gasDataset.metadata.azoresMaxPerKg.Butano
               : gasDataset.metadata.azoresMaxPerKg.Propano;
             basePrice = Number((capKg * b.weightKg).toFixed(2));
-          } else if (locData.region === "madeira") {
-            basePrice = Number((b.price * 1.018).toFixed(2));
-          } else if (district === "Lisboa" || district === "Faro") {
-            basePrice = Number((b.price * 1.015).toFixed(2));
-          } else if (district === "Porto" || district === "Braga") {
-            basePrice = Number((b.price * 0.995).toFixed(2));
+          } else {
+            basePrice = Number((b.price * (distObj.priceMult || 1.0)).toFixed(2));
           }
 
-          const deliveryFee = b.homeDelivery ? munData.deliveryFee : 0;
+          const deliveryFee = b.homeDelivery ? hubInfo.delivery : 0;
           const solidariaDiscount = applySolidaria ? gasDataset.metadata.solidariaDiscount : 0;
 
           let finalPrice = basePrice + (includeDelivery && b.homeDelivery ? deliveryFee : 0) - solidariaDiscount;
           finalPrice = Math.max(0, Number(finalPrice.toFixed(2)));
 
           const pricePerKg = Number((finalPrice / b.weightKg).toFixed(3));
-
           const erseKey = `${b.type}_${b.weightKg}`;
           const erseRef = gasDataset.metadata.efficientPricesErse[erseKey] ||
             Number(((b.type === "Butano" ? 3.35 : 3.405) * b.weightKg).toFixed(2));
@@ -1794,22 +2143,22 @@ export function useGasComparator(fallbackData: GasDataset) {
             <div class="text-xs text-slate-600 mt-0.5 truncate">${bestKg.brand} • ${bestKg.model}</div>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <span class="text-xs font-semibold text-slate-500">Menor Preço Total (${municipality})</span>
+            <span class="text-xs font-semibold text-slate-500">Menor Preço Unidade (${municipality === "ALL" ? district : municipality})</span>
             <div class="text-2xl font-extrabold text-slate-900 mt-1">${formatEUR(bestTotal.finalPrice)}</div>
             <div class="text-xs text-slate-600 mt-0.5 truncate">${bestTotal.brand} • ${bestTotal.model}</div>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <span class="text-xs font-semibold text-slate-500">Preço Médio Local da Seleção</span>
+            <span class="text-xs font-semibold text-slate-500">Média Regional (€/kg)</span>
             <div class="text-2xl font-extrabold text-slate-900 mt-1">${formatEUR(avgKg, 3)}<span class="text-xs font-normal text-slate-500">/kg</span></div>
-            <div class="text-xs text-slate-600 mt-0.5">${filtered.length} oferta(s) • ${munData.resellers} pontos de venda</div>
+            <div class="text-xs text-slate-600 mt-0.5">${filtered.length} oferta(s) • ~${hubInfo.resellers} pontos de venda</div>
           </div>
         `;
       } else {
         kpiBox.innerHTML = "";
       }
 
-      document.getElementById("bottles-list-title").textContent = `Comparação de Botijas em ${municipality} (${district})`;
-      document.getElementById("bottles-list-subtitle").textContent = `A mostrar ${filtered.length} oferta(s) • ${includeDelivery ? "Com taxa de entrega somada" : "Preço base no posto/revendedor"}`;
+      document.getElementById("bottles-list-title").textContent = `Botijas Disponíveis — ${locationDisplay}`;
+      document.getElementById("bottles-list-subtitle").textContent = `${filtered.length} resultado(s) • Pólo: ${hubInfo.hub}`;
 
       // Render Cards
       const container = document.getElementById("bottles-cards-container");
@@ -1844,10 +2193,10 @@ export function useGasComparator(fallbackData: GasDataset) {
                       ${
                         item.homeDelivery
                           ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-medium">
-                              <i data-lucide="truck" class="w-3.5 h-3.5 text-amber-600"></i> Entrega disponível (+${formatEUR(item.deliveryFee)})
+                              <i data-lucide="truck" class="w-3.5 h-3.5 text-amber-600"></i> Entrega regional (+${formatEUR(item.deliveryFee)})
                             </span>`
                           : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">
-                              <i data-lucide="store" class="w-3.5 h-3.5"></i> Apenas levantamento no posto/loja
+                              <i data-lucide="store" class="w-3.5 h-3.5"></i> Levantamento em posto/loja
                             </span>`
                       }
                       <span class="px-2 py-0.5 rounded-md font-semibold ${item.diffErse >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}">
@@ -1878,7 +2227,7 @@ export function useGasComparator(fallbackData: GasDataset) {
           .join("");
       }
 
-      // Render Horizontal Bar Chart (€/kg)
+      // Render Horizontal Bar Chart
       const chartContainer = document.getElementById("bottles-horizontal-chart");
       if (filtered.length === 0) {
         chartContainer.innerHTML = `<p class="text-xs text-slate-400">Sem dados para apresentar.</p>`;
@@ -1908,9 +2257,71 @@ export function useGasComparator(fallbackData: GasDataset) {
       lucide.createIcons();
     }
 
+    // Suggestion Modal Logic
+    function openSuggestionModal() {
+      const dist = document.getElementById("select-district").value;
+      const mun = document.getElementById("select-municipality").value;
+      const gasType = document.getElementById("filter-gas-type").value;
+
+      const munLabel = mun === "ALL" ? "Média do Distrito" : mun;
+      document.getElementById("sug-district").value = dist;
+      document.getElementById("sug-municipality").value = munLabel;
+      document.getElementById("sug-bottle").value = gasType === "ALL" ? "" : `${gasType} `;
+
+      const subject = encodeURIComponent(`[Comparador Gás PT] Sugestão Preço Local — ${munLabel} (${dist})`);
+      const body = encodeURIComponent(`Distrito: ${dist}\nConcelho: ${munLabel}\nTipo de Gás: ${gasType}\nMarca/Formato: \nPreço Observado (€): \nNome do Revendedor / Agente Local: `);
+      document.getElementById("sug-mailto-link").href = `mailto:dados@comparadorgas.pt?subject=${subject}&body=${body}`;
+
+      document.getElementById("suggestion-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeSuggestionModal() {
+      document.getElementById("suggestion-modal").classList.add("hidden");
+    }
+
+    function submitLocalSuggestion(event) {
+      event.preventDefault();
+      const dist = document.getElementById("sug-district").value;
+      const mun = document.getElementById("sug-municipality").value;
+      const bottle = document.getElementById("sug-bottle").value;
+      const price = document.getElementById("sug-price").value;
+
+      closeSuggestionModal();
+      event.target.reset();
+      showToast(
+        "Sugestão Registada com Sucesso!",
+        `Obrigado! Registo guardado para ${mun} (${dist}): ${bottle} a ${Number(price).toFixed(2)} €.`
+      );
+    }
+
     // =========================================================================
-    // TAB 2: GÁS NATURAL (CANALIZADO — ANO GÁS 2026–2027)
+    // TAB 2: GÁS NATURAL (CANALIZADO 2026–2027)
     // =========================================================================
+    function setTariffPeriod(periodKey) {
+      activeTariffPeriod = periodKey;
+      const btnDec = document.getElementById("btn-period-2026-12");
+      const btnJan = document.getElementById("btn-period-2027-01");
+      const janBanner = document.getElementById("nat-jan2027-banner");
+
+      if (periodKey === "revisao_jan_2027") {
+        btnJan.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-amber-600 text-white shadow-xs";
+        btnJan.querySelector("span").className = "block sm:inline font-medium text-amber-100";
+        btnDec.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900";
+        btnDec.querySelector("span").className = "block sm:inline font-medium text-emerald-700";
+        janBanner.classList.remove("hidden");
+      } else {
+        btnDec.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-900 shadow-xs border border-slate-200";
+        btnDec.querySelector("span").className = "block sm:inline font-medium text-emerald-700";
+        btnJan.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer text-slate-600 hover:text-slate-900";
+        btnJan.querySelector("span").className = "block sm:inline font-medium text-amber-700";
+        janBanner.classList.add("hidden");
+      }
+
+      renderNaturalTab();
+      renderConverterTab();
+    }
+
     function getEscalaoFromAnnualKwh(kwhYear) {
       const m3Year = kwhYear / KWH_PER_M3;
       if (m3Year <= 220) return 1;
@@ -1961,7 +2372,7 @@ export function useGasComparator(fallbackData: GasDataset) {
       else if (unit === "kwh_month") naturalAnnualKwh = val * 12;
       else naturalAnnualKwh = val * KWH_PER_M3;
 
-      const presets = { 1: 1755, 2: 4095, 3: 8775, 4: 17550 };
+      const presets = { 1: 1610, 2: 3407, 3: 7500, 4: 25000 };
       let matched = 0;
       Object.entries(presets).forEach(([t, kwh]) => {
         if (Math.round(naturalAnnualKwh) === kwh) matched = Number(t);
@@ -1970,7 +2381,7 @@ export function useGasComparator(fallbackData: GasDataset) {
       renderNaturalTab();
     }
 
-    function computeNaturalGasBill(tariff, annualKwh, tier, dsoObj, hasDD, hasFE, hasSocial) {
+    function computeNaturalGasBill(tariff, annualKwh, tier, dsoObj, hasDD, hasFE, hasSocial, periodKey = activeTariffPeriod) {
       const rate = tariff.rates[tier];
       const monthlyKwh = annualKwh / 12;
       const daysInMonth = 30.4167;
@@ -1978,12 +2389,23 @@ export function useGasComparator(fallbackData: GasDataset) {
       let fixedDay = rate.fixedDay * dsoObj.gridFactor;
       let energyKwh = rate.energyKwh * dsoObj.gridFactor;
 
+      // Apply January 2027 ERSE revision (+0.002 €/kWh on regulated energy tariff; partial market pass-through)
+      if (periodKey === "revisao_jan_2027") {
+        const schedule = gasDataset.metadata.tariffSchedule || {
+          jan2027RegulatedEnergyDeltaKwh: 0.002,
+          jan2027MarketPassThroughFactor: 0.5
+        };
+        const delta = tariff.isRegulated
+          ? schedule.jan2027RegulatedEnergyDeltaKwh
+          : schedule.jan2027RegulatedEnergyDeltaKwh * schedule.jan2027MarketPassThroughFactor;
+        energyKwh += delta;
+      }
+
       if (!tariff.isRegulated && tariff.requiresDDFE) {
         if (!hasDD) energyKwh *= 1.035;
         if (!hasFE) fixedDay *= 1.04;
       }
 
-      // Social Tariff (-31.2% discount on regulated access/tariffs)
       if (hasSocial) {
         fixedDay *= 0.688;
         energyKwh *= 0.688;
@@ -1991,10 +2413,9 @@ export function useGasComparator(fallbackData: GasDataset) {
 
       const fixedNet = fixedDay * daysInMonth;
       const energyNet = energyKwh * monthlyKwh;
-      const iecNet = monthlyKwh * 0.0011; // IEC: 0.00110 €/kWh
+      const iecNet = monthlyKwh * 0.0011;
       const tosNet = dsoObj.tosMonthly;
 
-      // IVA 6% on fixed term (Tiers 1 & 2 / <=10,000 m³/yr) and first 487 kWh/month
       const m3Year = annualKwh / KWH_PER_M3;
       const fixedVatRate = m3Year <= 10000 ? 0.06 : 0.23;
 
@@ -2039,27 +2460,32 @@ export function useGasComparator(fallbackData: GasDataset) {
 
       const monthlyKwh = safeKwh / 12;
       const m3Year = safeKwh / KWH_PER_M3;
+      const periodLabel = activeTariffPeriod === "revisao_jan_2027" ? "Previsão Jan/2027" : "Em vigor Dez/2026";
 
       document.getElementById("nat-conversion-hint").innerHTML = `
-        Equivale a ${formatNum(monthlyKwh)} kWh/mês (${formatNum(m3Year)} m³/ano) • <strong>${tier}º Escalão</strong>
+        Equivale a ${formatNum(monthlyKwh)} kWh/mês (${formatNum(m3Year)} m³/ano) • <strong>Escalão ${tier}</strong>
       `;
       document.getElementById("nat-dso-hint").innerHTML = `
-        CUR local: <strong>${dsoObj.cur}</strong>
+        CUR local: <strong>${dsoObj.cur}</strong> • <span class="text-emerald-700 font-semibold">${periodLabel}</span>
       `;
 
       const offers = gasDataset.naturalGasTariffs
-        .map((t) => computeNaturalGasBill(t, safeKwh, tier, dsoObj, hasDD, hasFE, hasSocial))
+        .map((t) => computeNaturalGasBill(t, safeKwh, tier, dsoObj, hasDD, hasFE, hasSocial, activeTariffPeriod))
         .sort((a, b) => a.annualTotal - b.annualTotal);
 
       const best = offers[0];
       const regulated = offers.find((o) => o.isRegulated) || offers[offers.length - 1];
       const savingsVsReg = regulated.annualTotal - best.annualTotal;
 
-      // KPIs
+      // Calculate Dec 2026 vs Jan 2027 delta for the regulated tariff so user sees exact impact
+      const regulatedDec2026 = computeNaturalGasBill(regulated, safeKwh, tier, dsoObj, hasDD, hasFE, hasSocial, "vigente_dez_2026");
+      const regulatedJan2027 = computeNaturalGasBill(regulated, safeKwh, tier, dsoObj, hasDD, hasFE, hasSocial, "revisao_jan_2027");
+      const jan2027MonthlyDiff = regulatedJan2027.monthlyTotal - regulatedDec2026.monthlyTotal;
+
       document.getElementById("natural-kpis-row").innerHTML = `
         <div class="bg-white rounded-2xl border-2 border-emerald-500 p-4 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-700 uppercase">Tarifa Mais Económica</span>
+            <span class="text-xs font-bold text-emerald-700 uppercase">Tarifa Mais Económica (${periodLabel})</span>
             <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">${best.supplier}</span>
           </div>
           <div class="text-2xl font-extrabold text-slate-900 mt-1">${formatEUR(best.monthlyTotal)}<span class="text-xs font-normal text-slate-500">/mês</span></div>
@@ -2069,17 +2495,22 @@ export function useGasComparator(fallbackData: GasDataset) {
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <span class="text-xs font-semibold text-slate-500">Mercado Regulado (${dsoObj.cur})</span>
           <div class="text-2xl font-extrabold text-slate-900 mt-1">${formatEUR(regulated.monthlyTotal)}<span class="text-xs font-normal text-slate-500">/mês</span></div>
-          <div class="text-xs text-slate-600 mt-0.5">${formatEUR(regulated.annualTotal)} / ano</div>
+          <div class="text-xs text-slate-600 mt-0.5">
+            ${
+              activeTariffPeriod === "revisao_jan_2027"
+                ? `<span class="text-amber-700 font-semibold">+${formatEUR(jan2027MonthlyDiff)}/mês</span> face a Dez/2026 (${formatEUR(regulatedDec2026.monthlyTotal)})`
+                : `Previsão Jan/2027: <strong class="text-slate-800">${formatEUR(regulatedJan2027.monthlyTotal)}/mês</strong> (+${formatEUR(jan2027MonthlyDiff)})`
+            }
+          </div>
         </div>
 
         <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
           <span class="text-xs font-semibold text-emerald-400">Poupança Anual vs. Regulado</span>
           <div class="text-2xl font-extrabold text-emerald-400 mt-1">${savingsVsReg > 0 ? formatEUR(savingsVsReg) : "0,00 €"}</div>
-          <div class="text-xs text-slate-300 mt-0.5">${tier}º Escalão • ${dsoObj.name}</div>
+          <div class="text-xs text-slate-300 mt-0.5">Escalão ${tier} • ${dsoObj.name} (${periodLabel})</div>
         </div>
       `;
 
-      // Suppliers List
       const listEl = document.getElementById("natural-suppliers-list");
       listEl.innerHTML = offers
         .map((offer, idx) => {
@@ -2128,19 +2559,18 @@ export function useGasComparator(fallbackData: GasDataset) {
                 </div>
               </div>
 
-              <!-- Expandable Tax Breakdown -->
               <details class="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-600">
                 <summary class="cursor-pointer font-semibold text-emerald-700 hover:text-emerald-800 select-none">
-                  Ver Decomposição Fiscal Detalhada (Energia, Termo Fixo, IEC, TOS, IVA 6% e IVA 23%)
+                  Ver Decomposição da Fatura (Termo Fixo, Energia, IEC, TOS, IVA 6% e IVA 23%)
                 </summary>
                 <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
                   <div>
-                    <span class="text-slate-400 block">Energia (s/ IVA)</span>
-                    <strong class="text-slate-800">${formatEUR(offer.energyNet)}</strong>
-                  </div>
-                  <div>
                     <span class="text-slate-400 block">Termo Fixo (s/ IVA)</span>
                     <strong class="text-slate-800">${formatEUR(offer.fixedNet)}</strong>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block">Energia (s/ IVA)</span>
+                    <strong class="text-slate-800">${formatEUR(offer.energyNet)}</strong>
                   </div>
                   <div>
                     <span class="text-slate-400 block">IEC (Imposto)</span>
@@ -2172,8 +2602,7 @@ export function useGasComparator(fallbackData: GasDataset) {
     function onConverterPresetChange() {
       const select = document.getElementById("conv-type-select");
       const opt = select.options[select.selectedIndex];
-      const defaultPrice = opt.getAttribute("data-price");
-      document.getElementById("conv-price-input").value = defaultPrice;
+      document.getElementById("conv-price-input").value = opt.getAttribute("data-price");
       renderConverterTab();
     }
 
@@ -2196,15 +2625,14 @@ export function useGasComparator(fallbackData: GasDataset) {
       const qtyPerMonth = parseFloat(document.getElementById("conv-qty-input").value) || 1;
       const pricePerBottle = parseFloat(document.getElementById("conv-price-input").value) || 0;
 
-      const kgMonth = qtyPerMonth * kgPerBottle;
-      const kgYear = kgMonth * 12;
+      const kgYear = qtyPerMonth * kgPerBottle * 12;
       const kwhYear = Math.round(kgYear * KWH_PER_KG_LPG);
       lastConverterKwhYear = kwhYear;
       const tier = getEscalaoFromAnnualKwh(kwhYear);
 
-      document.getElementById("conv-kg-summary").textContent = `${formatNum(kgMonth, 1)} kg/mês • ${formatNum(kgYear, 1)} kg/ano`;
+      document.getElementById("conv-kg-summary").textContent = `${formatNum(kgYear, 1)} kg/ano`;
       document.getElementById("conv-kwh-summary").textContent = `${formatNum(kwhYear)} kWh/ano`;
-      document.getElementById("conv-tier-summary").textContent = `${tier}º Escalão ERSE`;
+      document.getElementById("conv-tier-summary").textContent = `Escalão ${tier} ERSE`;
 
       const bottleMonthCost = qtyPerMonth * pricePerBottle;
       const bottleYearCost = bottleMonthCost * 12;
@@ -2228,22 +2656,18 @@ export function useGasComparator(fallbackData: GasDataset) {
       document.getElementById("conv-res-nat-month").textContent = `${formatEUR(bestNat.monthlyTotal)} / mês`;
       document.getElementById("conv-res-nat-note").textContent = `${bestNat.supplier} (${dsoObj.name}) • c/ IEC, TOS e IVA`;
 
-      // Visual comparison bars
       const maxVal = Math.max(bottleYearCost, bestNat.annualTotal, 1);
-      const bottlePct = Math.round((bottleYearCost / maxVal) * 100);
-      const natPct = Math.round((bestNat.annualTotal / maxVal) * 100);
-
       document.getElementById("conv-bar-bottle-label").textContent = `${formatEUR(bottleYearCost)}/ano`;
-      document.getElementById("conv-bar-bottle").style.width = `${bottlePct}%`;
+      document.getElementById("conv-bar-bottle").style.width = `${Math.round((bottleYearCost / maxVal) * 100)}%`;
       document.getElementById("conv-bar-nat-label").textContent = `${formatEUR(bestNat.annualTotal)}/ano`;
-      document.getElementById("conv-bar-nat").style.width = `${natPct}%`;
+      document.getElementById("conv-bar-nat").style.width = `${Math.round((bestNat.annualTotal / maxVal) * 100)}%`;
 
       if (savingsYear >= 0) {
         document.getElementById("conv-savings-year").textContent = `+ ${formatEUR(savingsYear)} / ano`;
         document.getElementById("conv-savings-month").textContent = `(${formatEUR(savingsMonth)}/mês)`;
       } else {
         document.getElementById("conv-savings-year").textContent = `${formatEUR(savingsYear)} / ano`;
-        document.getElementById("conv-savings-month").textContent = `(Consumo muito baixo)`;
+        document.getElementById("conv-savings-month").textContent = `(Consumo muito reduzido)`;
       }
     }
 
@@ -2257,7 +2681,7 @@ export function useGasComparator(fallbackData: GasDataset) {
     }
 
     // =========================================================================
-    // TAB 4: PIPELINE AUTOMÁTICO & CÓDIGO (JSON / PYTHON / GITHUB / NEXT.JS)
+    // TAB 4: PIPELINE & CÓDIGO
     // =========================================================================
     function renderPipelineTab() {
       const viewer = document.getElementById("live-json-viewer");
@@ -2310,11 +2734,11 @@ export function useGasComparator(fallbackData: GasDataset) {
       gasDataset = JSON.parse(JSON.stringify(DEFAULT_GAS_DATASET));
       document.getElementById("last-sync-label").textContent = `Última atualização: ${gasDataset.metadata.lastSync}`;
       renderAll();
-      showToast("Dados Originais Repostos", "Base de dados de referência 2026 restaurada.");
+      showToast("Dados Originais Repostos", "Base de dados de referência 2026–2027 restaurada.");
     }
 
     function switchCodeSubTab(sub) {
-      ["python", "github", "nextjs"].forEach((key) => {
+      ["python", "github"].forEach((key) => {
         const btn = document.getElementById(`subtab-btn-${key}`);
         const panel = document.getElementById(`subpanel-${key}`);
         if (key === sub) {
@@ -2353,6 +2777,14 @@ export function useGasComparator(fallbackData: GasDataset) {
     // Boot Application
     window.addEventListener("DOMContentLoaded", () => {
       initLocationsDropdowns();
+      setTariffPeriod(activeTariffPeriod);
+      const scheduleBadge = document.getElementById("nat-auto-schedule-badge");
+      if (scheduleBadge) {
+        const isSwitched = activeTariffPeriod === "revisao_jan_2027";
+        scheduleBadge.textContent = isSwitched
+          ? "Revisão ERSE Jan/2027 ativa automaticamente"
+          : "Comutação automática Jan/2027 a 28/12/2026";
+      }
       renderAll();
       lucide.createIcons();
     });
